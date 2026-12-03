@@ -1,8 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>灵感小屋</title>
-<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="温馨手绘风的灵感收集小屋：把想法和截图存进扭蛋机，随时扭一颗出来。">
+<meta name="theme-color" content="#d3e3a6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#3c4a39" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png" type="image/png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="灵感小屋">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap">
+<style>
+/* base reset (what the artifact viewer used to provide) */
+:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+body{margin:0}
+img{max-width:100%}
+[hidden]{display:none!important}
+</style>
 <style>
 /* Layout: front view of a cozy room. Leafy wallpaper; a hanging wood sign beside an arched window up top; a wooden hutch with lace trim and hanging pothos holds the gacha machines; counter buttons fixed at the bottom. Everything hand-drawn: thick brown outlines + hard offset shadows. */
 @property --rot { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
@@ -298,7 +319,8 @@ textarea:focus,input[type=text]:focus{box-shadow:0 0 0 3px var(--sage)}
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}
 }
 </style>
-
+</head>
+<body>
 <div id="app"></div>
 <div class="counter"><div class="wrap">
   <button class="btn second" id="drawBtn" type="button">
@@ -734,3 +756,10 @@ addEventListener('resize', () => { if (cols() !== lastCols) { lastCols = cols();
   if (!storageOK) toast('这个浏览器不允许本地存储，刷新后内容会丢失');
 })();
 </script>
+<script>
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>

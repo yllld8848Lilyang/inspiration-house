@@ -1,0 +1,17 @@
+{
+  "name": "灵感小屋",
+  "short_name": "灵感小屋",
+  "description": "把想法和截图存进扭蛋机，随时扭一颗出来。",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#d3e3a6",
+  "theme_color": "#d3e3a6",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
