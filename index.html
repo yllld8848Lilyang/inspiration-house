@@ -1,0 +1,736 @@
+<title>灵感小屋</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap">
+<style>
+/* Layout: front view of a cozy room. Leafy wallpaper; a hanging wood sign beside an arched window up top; a wooden hutch with lace trim and hanging pothos holds the gacha machines; counter buttons fixed at the bottom. Everything hand-drawn: thick brown outlines + hard offset shadows. */
+@property --rot { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+:root{
+  --wall:#d3e3a6; --wall-pat:#bcd48a; --glow:transparent;
+  --wood:#e8b06c; --wood-hi:#f5cd8b; --wood-dark:#c88a4c; --wood-back:#b07642; --wood-line:#9c6537;
+  --ol:#6b4630; --ol-soft:rgba(107,70,48,.32);
+  --cream:#fff8e8; --cream-2:#fbebcc; --ink:#5a3a26; --ink-soft:#8d6a50;
+  --sky:#bfe8e2; --sky-2:#f3fbf6; --leaf:#93bd5f; --leaf-dark:#62903f; --butter:#f6d57a;
+  --coral:#e3786a; --coral-dark:#b65448; --sage:#a8d184; --sage-dark:#6c9a4c; --sage-ink:#2f4a1f;
+  --gold:#f7c95a; --gold-edge:#b98320; --chute:#4a2f22; --glass:rgba(222,246,240,.6);
+  --mach-s:60%; --mach-l:79%; --mach-d:62%;
+  --day:1; --night:0; --scrim:rgba(60,38,24,.45); --shadow:rgba(90,58,38,.25);
+  --f-display:"ZCOOL KuaiLe","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --f-body:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
+  --wall:#3c4a39; --wall-pat:#4a5b45; --glow:rgba(255,184,100,.16);
+  --wood:#a9723f; --wood-hi:#c48c53; --wood-dark:#8a5a30; --wood-back:#5c3c22; --wood-line:#4a2f1a;
+  --ol:#24170f; --ol-soft:rgba(0,0,0,.38);
+  --cream:#3d3229; --cream-2:#4b3e32; --ink:#f8ead6; --ink-soft:#cfb79c;
+  --sky:#27375f; --sky-2:#3b4b7c; --leaf:#55793f; --leaf-dark:#3a562d; --butter:#f1cd68;
+  --coral:#e27f70; --coral-dark:#9f4f44; --sage:#90c06f; --sage-dark:#557a3c; --sage-ink:#1c2e12;
+  --gold:#f5c752; --gold-edge:#a8771c; --chute:#1b110b; --glass:rgba(170,205,215,.16);
+  --mach-s:46%; --mach-l:62%; --mach-d:42%;
+  --day:0; --night:1; --scrim:rgba(8,6,4,.62); --shadow:rgba(0,0,0,.45); color-scheme:dark;
+}}
+:root[data-theme="dark"]{
+  --wall:#3c4a39; --wall-pat:#4a5b45; --glow:rgba(255,184,100,.16);
+  --wood:#a9723f; --wood-hi:#c48c53; --wood-dark:#8a5a30; --wood-back:#5c3c22; --wood-line:#4a2f1a;
+  --ol:#24170f; --ol-soft:rgba(0,0,0,.38);
+  --cream:#3d3229; --cream-2:#4b3e32; --ink:#f8ead6; --ink-soft:#cfb79c;
+  --sky:#27375f; --sky-2:#3b4b7c; --leaf:#55793f; --leaf-dark:#3a562d; --butter:#f1cd68;
+  --coral:#e27f70; --coral-dark:#9f4f44; --sage:#90c06f; --sage-dark:#557a3c; --sage-ink:#1c2e12;
+  --gold:#f5c752; --gold-edge:#a8771c; --chute:#1b110b; --glass:rgba(170,205,215,.16);
+  --mach-s:46%; --mach-l:62%; --mach-d:42%;
+  --day:0; --night:1; --scrim:rgba(8,6,4,.62); --shadow:rgba(0,0,0,.45); color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:none}
+html,body{min-height:100%}
+body{background:var(--wall);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55;-webkit-tap-highlight-color:transparent}
+/* leafy wallpaper, drawn with a mask so it follows the theme */
+body::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:var(--wall-pat);
+  -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='%23000'%3E%3Cpath d='M14 10c6-4 12 0 10 7-6 3-11 0-10-7z'/%3E%3Cpath d='M17 18c-1 4-1 8 1 12' stroke='%23000' stroke-width='1.6' fill='none'/%3E%3Cpath d='M18 24c-5-1-8 2-7 6 5 1 8-2 7-6z'/%3E%3Cpath d='M50 44c6-4 12 0 10 7-6 3-11 0-10-7z'/%3E%3Cpath d='M53 52c-1 4-1 8 1 12' stroke='%23000' stroke-width='1.6' fill='none'/%3E%3Cpath d='M54 58c-5-1-8 2-7 6 5 1 8-2 7-6z'/%3E%3Ccircle cx='52' cy='14' r='2.4'/%3E%3Ccircle cx='48' cy='11' r='1.6'/%3E%3Ccircle cx='56' cy='11' r='1.6'/%3E%3Ccircle cx='16' cy='52' r='2.4'/%3E%3Ccircle cx='12' cy='49' r='1.6'/%3E%3Ccircle cx='20' cy='49' r='1.6'/%3E%3C/g%3E%3C/svg%3E") 0 0/72px 72px;
+  mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='%23000'%3E%3Cpath d='M14 10c6-4 12 0 10 7-6 3-11 0-10-7z'/%3E%3Cpath d='M17 18c-1 4-1 8 1 12' stroke='%23000' stroke-width='1.6' fill='none'/%3E%3Cpath d='M18 24c-5-1-8 2-7 6 5 1 8-2 7-6z'/%3E%3Cpath d='M50 44c6-4 12 0 10 7-6 3-11 0-10-7z'/%3E%3Cpath d='M53 52c-1 4-1 8 1 12' stroke='%23000' stroke-width='1.6' fill='none'/%3E%3Cpath d='M54 58c-5-1-8 2-7 6 5 1 8-2 7-6z'/%3E%3Ccircle cx='52' cy='14' r='2.4'/%3E%3Ccircle cx='48' cy='11' r='1.6'/%3E%3Ccircle cx='56' cy='11' r='1.6'/%3E%3Ccircle cx='16' cy='52' r='2.4'/%3E%3Ccircle cx='12' cy='49' r='1.6'/%3E%3Ccircle cx='20' cy='49' r='1.6'/%3E%3C/g%3E%3C/svg%3E") 0 0/72px 72px}
+/* warm lamp glow at night */
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 90% 55% at 30% 0,var(--glow),transparent 70%)}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--coral);outline-offset:2px;border-radius:8px}
+.wrap{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));max-width:760px;margin:0 auto}
+main{overflow-x:clip;padding-bottom:calc(120px + env(safe-area-inset-bottom,0px))}
+
+/* ---------- scene: sign + window ---------- */
+.scene{display:grid;grid-template-columns:minmax(0,1fr) 148px;align-items:end;gap:12px;padding-top:10px}
+.sign-hang{justify-self:start;display:flex;flex-direction:column;align-items:center;transform:rotate(-2.5deg);transform-origin:50% 0}
+.sign-hang .string{width:110px;height:30px;display:block}
+.string path{fill:none;stroke:var(--ol);stroke-width:2.5;stroke-linecap:round}
+.string circle{fill:var(--butter);stroke:var(--ol);stroke-width:2.5}
+.sign{margin-top:-4px;padding:9px 18px 11px;text-align:center;background:linear-gradient(var(--wood-hi),var(--wood));
+  border:3px solid var(--ol);border-radius:16px;box-shadow:3px 4px 0 var(--ol-soft),inset 0 -5px 0 var(--wood-dark)}
+.sign h1{margin:0;font-family:var(--f-display);font-weight:400;font-size:30px;line-height:1.15;letter-spacing:.1em;color:var(--cream);
+  -webkit-text-stroke:1px var(--ol);paint-order:stroke fill;text-shadow:0 2px 0 var(--ol)}
+.sign p{margin:3px 0 0;font-size:12px;color:var(--ol);font-weight:600;font-variant-numeric:tabular-nums}
+.window{width:100%;height:auto;display:block;filter:drop-shadow(3px 4px 0 var(--ol-soft))}
+.w-frame{fill:var(--cream);stroke:var(--ol);stroke-width:3}
+.w-sky{fill:var(--sky)}
+.day{opacity:var(--day)} .night{opacity:var(--night)}
+.w-sun{fill:var(--butter);stroke:var(--ol);stroke-width:2}
+.w-cloud{fill:var(--sky-2)}
+.w-moon,.w-star{fill:var(--butter)}
+.w-star{animation:twinkle 3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.w-star:nth-child(3){animation-delay:1s}.w-star:nth-child(4){animation-delay:2s}
+.w-bush{fill:var(--leaf);stroke:var(--ol);stroke-width:2}
+.w-bush.dk{fill:var(--leaf-dark)}
+.w-mull-o{fill:none;stroke:var(--ol);stroke-width:9;stroke-linecap:round}
+.w-mull{fill:none;stroke:var(--cream);stroke-width:4;stroke-linecap:round}
+.w-edge{fill:none;stroke:var(--ol);stroke-width:3}
+.w-sill{fill:var(--wood-hi);stroke:var(--ol);stroke-width:3}
+.w-pot{fill:var(--coral);stroke:var(--ol);stroke-width:2.5;stroke-linejoin:round}
+.w-sprout{fill:var(--leaf);stroke:var(--ol);stroke-width:2}
+
+/* ---------- search ---------- */
+.search{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+.search-box{display:flex;align-items:center;gap:8px;background:var(--cream);border:3px solid var(--ol);border-radius:999px;padding:7px 14px;box-shadow:3px 3px 0 var(--ol-soft)}
+.search-box svg{flex:none;width:18px;height:18px;stroke:var(--ink-soft)}
+.search-box input{flex:1;min-width:0;border:0;background:transparent;font:inherit;color:var(--ink);outline:none}
+.search-box input::placeholder{color:var(--ink-soft)}
+.clear-q{border:2px solid var(--ol);background:var(--cream-2);border-radius:999px;width:24px;height:24px;line-height:1;font-size:13px;padding:0}
+.tagrow{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 2px 4px}
+.tagrow::-webkit-scrollbar{display:none}
+.tag{flex:none;border:2px solid var(--ol);background:var(--cream);color:var(--ink);border-radius:999px;padding:1px 10px;font-size:12px;white-space:nowrap;box-shadow:2px 2px 0 var(--ol-soft)}
+.tag.on{background:var(--sage);color:var(--sage-ink)}
+
+.notice{margin-top:14px;display:flex;align-items:center;gap:10px;justify-content:space-between;background:var(--cream);border:2.5px dashed var(--ol);border-radius:14px;padding:8px 12px;font-size:13px;color:var(--ink-soft)}
+.notice button{flex:none;border:2px solid var(--ol);background:var(--butter);color:#4a2f1d;border-radius:999px;padding:2px 10px;font-size:12px}
+.notice button.armed{background:var(--coral);color:#fff}
+
+/* ---------- the wooden hutch ---------- */
+.hutch{position:relative;margin-top:58px}
+.topdeco{position:absolute;left:14px;bottom:100%;width:150px;height:auto;margin-bottom:-4px;z-index:3}
+.topdeco .o{stroke:var(--ol);stroke-width:2.5;stroke-linejoin:round;stroke-linecap:round}
+.topdeco .bk1{fill:var(--coral)} .topdeco .bk2{fill:var(--sky)} .topdeco .bk3{fill:var(--butter)}
+.topdeco .mug{fill:var(--cream)} .topdeco .steam{fill:none;stroke:var(--ink-soft);stroke-width:2;stroke-linecap:round;opacity:.7}
+.topdeco .pot{fill:var(--coral)} .topdeco .lf{fill:var(--leaf)} .topdeco .lf2{fill:var(--leaf-dark)}
+.pothos{position:absolute;right:-26px;top:2px;width:58px;height:auto;z-index:4;pointer-events:none;transform-origin:50% 0;animation:sway 6s ease-in-out infinite}
+.pothos .vine{fill:none;stroke:var(--leaf-dark);stroke-width:3;stroke-linecap:round}
+.pothos use{fill:var(--leaf);stroke:var(--ol);stroke-width:2}
+.pothos use.dk{fill:var(--leaf-dark)}
+@keyframes sway{50%{transform:rotate(2deg)}}
+.crown{position:relative;z-index:2;height:28px;margin:0 -10px;border:3px solid var(--ol);border-radius:14px 14px 6px 6px;
+  background:linear-gradient(var(--wood-hi) 0 45%,var(--wood) 45%);box-shadow:inset 0 -4px 0 var(--wood-dark)}
+.hutch-body{position:relative;background:var(--wood);border:3px solid var(--ol);border-top:0;border-radius:0 0 12px 12px;padding:18px 10px 10px;
+  display:flex;flex-direction:column;gap:12px;box-shadow:4px 6px 0 var(--ol-soft)}
+.hutch-body::before{content:"";position:absolute;left:2px;right:2px;top:0;height:13px;
+  background:radial-gradient(circle at 50% 0,var(--cream) 6.5px,var(--ol) 7px 8.6px,transparent 9px) 0 0/18px 13px repeat-x}
+.legs{display:flex;justify-content:space-between;padding:0 18px}
+.legs i{width:20px;height:14px;background:var(--wood-dark);border:3px solid var(--ol);border-top:0;border-radius:0 0 8px 8px}
+
+.shelves{display:flex;flex-direction:column;gap:12px}
+.shelf{position:relative;display:grid;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:8px;padding:10px 8px 18px;
+  border:3px solid var(--ol);border-radius:10px;
+  background:repeating-linear-gradient(90deg,var(--wood-back) 0 34px,var(--wood-line) 34px 36px);
+  box-shadow:inset 0 12px 14px -4px rgba(0,0,0,.28)}
+.shelf::after{content:"";position:absolute;left:-3px;right:-3px;bottom:-3px;height:16px;border:3px solid var(--ol);border-radius:4px 4px 8px 8px;
+  background:linear-gradient(var(--wood-hi) 0 40%,var(--wood) 40%)}
+.slot{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;min-width:0}
+
+/* ---------- chubby gacha machine ---------- */
+.machine{position:relative;display:flex;flex-direction:column;align-items:center;width:100%;max-width:150px;border:0;background:none;padding:16px 0 0;
+  filter:drop-shadow(2px 3px 0 var(--ol-soft));transition:transform .15s}
+.machine:active{transform:scale(.96)}
+.machine.big{max-width:220px}
+.topknob{width:14%;aspect-ratio:1;border-radius:50%;background:hsl(var(--h) var(--mach-s) var(--mach-d));border:3px solid var(--ol);margin-bottom:-6px;position:relative;z-index:3}
+.cap{width:48%;height:17px;border-radius:18px 18px 6px 6px;background:hsl(var(--h) var(--mach-s) var(--mach-l));border:3px solid var(--ol);
+  margin-bottom:-9px;position:relative;z-index:3;box-shadow:inset 0 4px 0 rgba(255,255,255,.45)}
+.globe{position:relative;z-index:1;width:86%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:3px solid var(--ol);
+  background:radial-gradient(circle at 50% 65%,rgba(255,255,255,.3),transparent 70%),var(--glass);
+  box-shadow:inset 0 0 0 4px rgba(255,255,255,.45)}
+.globe .shine{position:absolute;inset:0;z-index:3;pointer-events:none}
+.globe .shine::before{content:"";position:absolute;left:13%;top:13%;width:42%;height:42%;border-radius:50%;
+  border:5px solid transparent;border-left-color:rgba(255,255,255,.9);border-top-color:rgba(255,255,255,.9);transform:rotate(-8deg)}
+.globe .shine::after{content:"";position:absolute;right:20%;top:20%;width:8%;height:8%;border-radius:50%;background:rgba(255,255,255,.9)}
+.globe .empty{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--f-display);font-size:13px;color:var(--ink-soft)}
+.globe .more{position:absolute;top:8%;left:50%;transform:translateX(-50%);z-index:4;font-size:11px;font-weight:700;background:var(--cream);color:var(--ink);border:2px solid var(--ol);border-radius:999px;padding:0 6px;font-variant-numeric:tabular-nums}
+.base{position:relative;z-index:2;width:94%;aspect-ratio:1/.58;margin-top:-7%;border:3px solid var(--ol);border-radius:28px 28px 18px 18px;
+  background:hsl(var(--h) var(--mach-s) var(--mach-l));
+  box-shadow:inset 0 6px 0 rgba(255,255,255,.4),inset 0 -8px 0 hsl(var(--h) var(--mach-s) var(--mach-d))}
+.knob{position:absolute;left:12%;top:20%;width:38%;aspect-ratio:1;border-radius:50%;border:3px solid var(--ol);
+  background:conic-gradient(var(--cream) 0 12.5%,hsl(var(--h) 80% 86%) 0 25%,var(--cream) 0 37.5%,hsl(var(--h) 80% 86%) 0 50%,var(--cream) 0 62.5%,hsl(var(--h) 80% 86%) 0 75%,var(--cream) 0 87.5%,hsl(var(--h) 80% 86%) 0)}
+.knob::after{content:"";position:absolute;left:32%;top:32%;width:36%;height:36%;border-radius:50%;background:hsl(var(--h) var(--mach-s) var(--mach-d));border:2px solid var(--ol)}
+.knob.turn{animation:turn 1.1s cubic-bezier(.45,.05,.4,1) both}
+@keyframes turn{to{transform:rotate(720deg)}}
+.chute{position:absolute;right:9%;bottom:14%;width:24%;height:26%;border-radius:12px 12px 6px 6px;background:var(--chute);border:3px solid var(--ol);overflow:hidden}
+.chute::after{content:"";position:absolute;left:0;right:0;top:0;height:45%;background:hsl(var(--h) var(--mach-s) var(--mach-d));border-bottom:2.5px solid var(--ol)}
+.feet{display:flex;justify-content:space-between;width:66%;margin-top:-3px}
+.feet i{width:20%;height:9px;background:hsl(var(--h) var(--mach-s) var(--mach-d));border:3px solid var(--ol);border-top:0;border-radius:0 0 8px 8px}
+.plate{position:relative;margin-top:6px;max-width:100%;text-align:center;line-height:1.2;background:var(--cream);border:2.5px solid var(--ol);border-radius:10px;padding:3px 10px 4px}
+.plate b{display:block;font-family:var(--f-display);font-weight:400;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.plate small{font-size:11px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.lv{display:inline-block;margin-left:4px;padding:0 5px;border-radius:6px;border:1.5px solid var(--ol);background:hsl(var(--h) 70% 80%);color:#3b2620;font-weight:700;font-size:10px}
+
+/* levels */
+.deco{position:absolute;inset:0;pointer-events:none;z-index:5}
+.deco .bow{position:absolute;left:50%;top:4px;width:34%;transform:translateX(-50%)}
+.deco .bow path,.deco .bow circle{fill:var(--coral);stroke:var(--ol);stroke-width:2.5;stroke-linejoin:round}
+.deco .crownic{position:absolute;left:50%;top:-6px;width:28%;transform:translateX(-50%) rotate(-6deg)}
+.deco .crownic path{fill:var(--gold);stroke:var(--ol);stroke-width:2.5;stroke-linejoin:round}
+.deco .spark{position:absolute;width:13%;animation:twinkle 2.4s ease-in-out infinite}
+.deco .spark path{fill:var(--gold);stroke:var(--ol);stroke-width:1.5}
+.deco .s1{left:0;top:22%}.deco .s2{right:0;top:34%;animation-delay:.8s;width:10%}.deco .s3{left:6%;top:56%;animation-delay:1.5s;width:9%}
+@keyframes twinkle{0%,100%{transform:scale(.6) rotate(0);opacity:.55}50%{transform:scale(1.1) rotate(20deg);opacity:1}}
+.machine.lv4 .globe{box-shadow:inset 0 0 0 4px rgba(255,255,255,.45),0 0 18px 6px hsl(45 100% 65% / .7)}
+
+/* holographic paper ball */
+.ball{position:absolute;width:17%;aspect-ratio:1;border-radius:50%;z-index:2;border:1.5px solid var(--ol-soft);
+  background:
+    radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0 9%,rgba(255,255,255,0) 26%),
+    repeating-linear-gradient(calc(var(--rot) + 30deg),rgba(255,255,255,0) 0 3px,rgba(255,255,255,.28) 3px 4px),
+    conic-gradient(from var(--rot),hsl(var(--b) 90% 80%),hsl(calc(var(--b) + 70) 90% 82%),hsl(calc(var(--b) + 150) 85% 80%),hsl(calc(var(--b) + 230) 90% 84%),hsl(var(--b) 90% 80%));
+  box-shadow:inset -2px -3px 4px rgba(60,30,60,.2),inset 1px 1px 2px rgba(255,255,255,.6);
+  animation:shimmer 6s linear infinite;animation-delay:calc(var(--d) * -1)}
+@keyframes shimmer{to{--rot:calc(var(--rot0, 0deg) + 360deg)}}
+.ball.drop{animation:dropIn .9s cubic-bezier(.3,0,.5,1) both,shimmer 6s linear infinite}
+@keyframes dropIn{0%{transform:translateY(-520%)}62%{transform:translateY(0)}76%{transform:translateY(-38%)}88%{transform:translateY(0)}94%{transform:translateY(-10%)}100%{transform:translateY(0)}}
+
+.new-slot{border:3px dashed var(--cream-2);background:rgba(255,255,255,.08);border-radius:50% 50% 18px 18px;width:76%;max-width:130px;aspect-ratio:1/1.3;
+  display:grid;place-items:center;color:var(--cream-2);font-family:var(--f-display);font-size:15px;margin-bottom:34px}
+.new-slot span{display:block;font-size:30px;line-height:1}
+
+/* ---------- jar detail ---------- */
+.topbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:14px}
+.iconbtn{border:3px solid var(--ol);background:var(--cream);color:var(--ink);border-radius:999px;padding:4px 14px;font-size:14px;box-shadow:2px 3px 0 var(--ol-soft)}
+.hero-jar{display:grid;grid-template-columns:minmax(0,180px) minmax(0,1fr);gap:16px;align-items:center;margin-top:14px}
+.hero-jar .shelf{grid-template-columns:1fr}
+.jar-meta{background:var(--cream);border:3px solid var(--ol);border-radius:18px;padding:12px 14px;box-shadow:3px 4px 0 var(--ol-soft)}
+.jar-meta h2{margin:0;font-family:var(--f-display);font-weight:400;font-size:26px;line-height:1.2;text-wrap:balance;overflow-wrap:anywhere}
+.jar-meta p{margin:4px 0 0;color:var(--ink-soft);font-size:13px}
+.progress{margin-top:10px;height:12px;border-radius:99px;background:var(--cream-2);border:2px solid var(--ol);overflow:hidden}
+.progress i{display:block;height:100%;background:repeating-linear-gradient(45deg,hsl(var(--h) var(--mach-s) var(--mach-l)) 0 8px,hsl(var(--h) var(--mach-s) var(--mach-d)) 8px 16px)}
+@media (max-width:420px){.hero-jar{grid-template-columns:minmax(0,145px) minmax(0,1fr)}.jar-meta h2{font-size:22px}.jar-meta{padding:10px}}
+
+.list{margin-top:22px;display:flex;flex-direction:column;gap:12px}
+.list h3{margin:6px 0 0;font-family:var(--f-display);font-weight:400;font-size:19px;align-self:flex-start;background:var(--cream);border:2.5px solid var(--ol);border-radius:10px;padding:1px 12px}
+.idea{display:flex;gap:12px;text-align:left;width:100%;background:var(--cream);border:3px solid var(--ol);border-radius:16px;padding:12px;box-shadow:3px 4px 0 var(--ol-soft);color:var(--ink)}
+.idea .mini{position:relative;flex:none;width:28px;height:28px;margin-top:2px}
+.idea .mini .ball{width:100%;left:0;top:0}
+.idea .body{min-width:0;flex:1;display:flex;flex-direction:column;gap:6px}
+.idea .txt{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.thumbs{display:flex;gap:6px;overflow-x:auto}
+.thumbs img{width:64px;height:64px;object-fit:cover;border-radius:10px;border:2px solid var(--ol);flex:none}
+.meta{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:12px;color:var(--ink-soft)}
+.meta .chip{border-radius:999px;padding:0 8px;background:var(--cream-2);border:1.5px solid var(--ol-soft)}
+.meta .jarname{display:inline-flex;align-items:center;gap:4px}
+.dot{width:10px;height:10px;border-radius:50%;background:hsl(var(--h) var(--mach-s) var(--mach-l));border:1.5px solid var(--ol);display:inline-block}
+.empty-list{padding:26px 12px;text-align:center;color:var(--ink-soft);background:var(--cream);border:3px dashed var(--ol);border-radius:16px}
+
+/* ---------- bottom counter ---------- */
+.counter{position:fixed;left:0;right:0;bottom:0;z-index:20;padding-bottom:calc(12px + env(safe-area-inset-bottom,0px));padding-top:16px;
+  background:linear-gradient(transparent,var(--wall) 40%)}
+.counter .wrap{display:flex;gap:10px}
+.btn{border:3px solid var(--ol);border-radius:18px;padding:10px 16px;font-family:var(--f-display);font-size:18px;line-height:1.2;
+  display:inline-flex;align-items:center;justify-content:center;gap:8px;box-shadow:3px 4px 0 var(--ol);transition:transform .1s,box-shadow .1s}
+.btn:active{transform:translate(2px,3px);box-shadow:1px 1px 0 var(--ol)}
+.btn.primary{flex:1.4;background:var(--coral);color:#fff;text-shadow:0 1px 0 var(--coral-dark)}
+.btn.second{flex:1;background:var(--sage);color:var(--sage-ink)}
+.btn.ghost{background:var(--cream);color:var(--ink)}
+.btn.danger{background:var(--cream);color:var(--coral-dark);font-family:var(--f-body);font-size:14px;padding:8px 14px;border-color:var(--coral-dark);box-shadow:2px 3px 0 var(--coral-dark)}
+.btn.danger.armed{background:var(--coral);color:#fff}
+.btn svg{width:20px;height:20px}
+
+/* ---------- sheets ---------- */
+.scrim{position:fixed;inset:0;z-index:40;background:var(--scrim);display:flex;align-items:flex-end;justify-content:center;animation:fade .2s}
+.sheet{width:100%;max-width:560px;max-height:88%;overflow:auto;background:var(--cream);border:3px solid var(--ol);border-bottom:0;border-radius:26px 26px 0 0;
+  padding:8px max(18px,env(safe-area-inset-right,0px)) calc(20px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));
+  animation:up .26s cubic-bezier(.2,.9,.3,1.1)}
+.sheet .grip{width:44px;height:6px;border-radius:9px;background:var(--ol-soft);margin:4px auto 10px}
+.sheet h2{margin:0 0 12px;font-family:var(--f-display);font-weight:400;font-size:22px}
+@keyframes up{from{transform:translateY(40%)}}
+@keyframes fade{from{opacity:0}}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:14px}
+.field>label,.field>.lab{font-size:13px;color:var(--ink-soft);font-weight:600}
+textarea,input[type=text]{width:100%;font:inherit;color:var(--ink);background:var(--cream-2);border:2.5px solid var(--ol);border-radius:14px;padding:10px 12px;outline:none}
+textarea{min-height:110px;resize:vertical}
+textarea:focus,input[type=text]:focus{box-shadow:0 0 0 3px var(--sage)}
+.pics{display:flex;flex-wrap:wrap;gap:8px}
+.pic{position:relative;width:76px;height:76px}
+.pic img{width:100%;height:100%;object-fit:cover;border-radius:12px;border:2.5px solid var(--ol)}
+.pic button{position:absolute;top:-7px;right:-7px;width:24px;height:24px;border-radius:50%;border:2px solid var(--ol);background:var(--coral);color:#fff;font-size:13px;line-height:1;padding:0}
+.addpic{width:76px;height:76px;border:2.5px dashed var(--ol);border-radius:12px;display:grid;place-items:center;text-align:center;font-size:11px;color:var(--ink-soft);cursor:pointer;line-height:1.3;background:var(--cream-2)}
+.addpic b{display:block;font-size:22px;font-weight:400}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip-x{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:1px 4px 1px 10px;background:var(--sage);color:var(--sage-ink);border:2px solid var(--ol);font-size:13px}
+.chip-x button{border:0;background:transparent;color:inherit;font-size:13px;padding:0 4px}
+.jarpick{display:flex;flex-wrap:wrap;gap:8px}
+.jarpick button{display:inline-flex;align-items:center;gap:6px;border:2.5px solid var(--ol);background:var(--cream-2);color:var(--ink);border-radius:999px;padding:3px 12px;font-size:14px}
+.jarpick button.on{background:hsl(var(--h) var(--mach-s) var(--mach-l));color:#3b2620;box-shadow:2px 2px 0 var(--ol)}
+.hues{display:flex;flex-wrap:wrap;gap:10px}
+.hues button{width:38px;height:38px;border-radius:50%;border:3px solid var(--ol);background:hsl(var(--h) var(--mach-s) var(--mach-l));box-shadow:inset 0 -5px 0 hsl(var(--h) var(--mach-s) var(--mach-d))}
+.hues button.on{outline:3px solid var(--coral);outline-offset:2px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row .btn.primary{flex:1}
+.full-txt{white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;margin:0 0 12px}
+.gallery{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
+.gallery img{width:100%;border-radius:14px;border:2.5px solid var(--ol);cursor:zoom-in}
+
+/* ---------- draw stage ---------- */
+.draw{position:fixed;inset:0;z-index:50;background:var(--scrim);display:flex;align-items:center;justify-content:center;padding:20px max(16px,env(safe-area-inset-right,0px)) 20px max(16px,env(safe-area-inset-left,0px));animation:fade .2s}
+.stage{position:relative;width:230px;display:flex;flex-direction:column;align-items:center}
+.stage .machine{max-width:230px}
+.stage.shake .machine{animation:shake .14s 7 linear}
+@keyframes shake{25%{transform:translateX(-3px) rotate(-1.5deg)}75%{transform:translateX(3px) rotate(1.5deg)}}
+.stage .out{position:absolute;left:50%;width:54px;margin-left:-27px;top:calc(100% - 72px);margin-left:34px;opacity:0;z-index:6;border:2.5px solid var(--ol)}
+.stage .out.go{animation:rollOut .8s cubic-bezier(.3,0,.5,1) forwards,shimmer 3s linear infinite}
+@keyframes rollOut{0%{opacity:1;transform:translateY(-10px) scale(.4)}55%{opacity:1;transform:translateY(80px) scale(1)}72%{transform:translateY(58px) scale(1)}86%{transform:translateY(80px)}100%{opacity:1;transform:translateY(80px)}}
+.stage .out.pop{animation:popBall .45s ease-in forwards}
+@keyframes popBall{from{opacity:1;transform:translateY(80px) scale(1)}to{opacity:0;transform:translateY(40px) scale(3.2)}}
+.stage-hint{margin-top:96px;font-family:var(--f-display);font-size:18px;color:var(--ink);background:var(--cream);border:2.5px solid var(--ol);border-radius:999px;padding:2px 14px}
+.reveal{width:100%;max-width:420px;background:var(--cream);border:3px solid var(--ol);border-radius:22px;padding:20px;box-shadow:5px 6px 0 var(--ol);animation:revealIn .45s cubic-bezier(.2,1.3,.4,1);
+  background-image:repeating-linear-gradient(transparent 0 27px,var(--cream-2) 27px 29px);background-position:0 54px;max-height:86%;overflow:auto}
+@keyframes revealIn{from{transform:scale(.4) rotate(-6deg);opacity:0}}
+.reveal .from{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--ink-soft);margin-bottom:8px}
+.reveal h2{margin:0 0 10px;font-family:var(--f-display);font-weight:400;font-size:20px}
+.reveal .full-txt{line-height:29px}
+.reveal .row{margin-top:14px}
+.reveal .row .btn{font-size:15px;padding:8px 14px}
+
+.zoom{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
+.zoom img{max-width:100%;max-height:100%;border-radius:8px}
+.toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:70;background:var(--cream);color:var(--ink);border:2.5px solid var(--ol);box-shadow:2px 3px 0 var(--ol-soft);padding:6px 16px;border-radius:999px;font-size:14px;max-width:calc(100% - 32px);text-align:center;animation:fade .2s}
+
+@media (prefers-reduced-motion: reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}
+}
+</style>
+
+<div id="app"></div>
+<div class="counter"><div class="wrap">
+  <button class="btn second" id="drawBtn" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 4v16"/></svg>扭一扭</button>
+  <button class="btn primary" id="addBtn" type="button">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>存灵感</button>
+</div></div>
+<div id="layer"></div>
+
+<script>
+/* ================= utilities ================= */
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
+function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+const fmtDate = t => { const d = new Date(t); return `${d.getMonth()+1}月${d.getDate()}日`; };
+const HUES = [8, 28, 44, 88, 150, 192, 222, 330];
+const LEVELS = [0, 3, 6, 10];               // Lv1..Lv4 thresholds
+const level = c => c >= 10 ? 4 : c >= 6 ? 3 : c >= 3 ? 2 : 1;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ball slots inside the globe (percent units, globe = 100x100) */
+const R = 8.5;
+const SLOTS = (() => {
+  const out = [], inner = 45;
+  for (let row = 0; row < 5; row++) {
+    const y = 50 + inner - R - row * R * 1.72;
+    const half = Math.sqrt(inner*inner - (y-50)*(y-50)) - R;
+    const n = Math.floor((2*half) / (2*R)) + 1;
+    const xs = [];
+    const start = 50 - (n-1) * R + (row % 2 ? 1.5 : -1.5);
+    for (let i = 0; i < n; i++) xs.push(start + i * 2 * R);
+    xs.sort((a, b) => Math.abs(a-50) - Math.abs(b-50));      // fill from the centre outwards
+    xs.forEach((x, i) => { const j = rng(row*31+i)(); out.push({ x: x + (j-.5)*1.6, y: y + (j-.5)*1.2 }); });
+  }
+  return out;
+})();
+
+/* ================= storage (IndexedDB) ================= */
+const DB = {
+  db: null,
+  open(){ return new Promise(res => { try { const r = indexedDB.open('inspo-house', 1);
+    r.onupgradeneeded = () => r.result.createObjectStore('kv');
+    r.onsuccess = () => { this.db = r.result; res(true); }; r.onerror = () => res(false);
+  } catch(e){ res(false); } }); },
+  get(k){ return new Promise(res => { try { const q = this.db.transaction('kv').objectStore('kv').get(k);
+    q.onsuccess = () => res(q.result ?? null); q.onerror = () => res(null); } catch(e){ res(null); } }); },
+  set(k, v){ return new Promise(res => { try { const t = this.db.transaction('kv','readwrite'); t.objectStore('kv').put(v, k);
+    t.oncomplete = () => res(true); t.onerror = () => res(false); } catch(e){ res(false); } }); }
+};
+let S = { jars: [], ideas: [] };
+let storageOK = false;
+async function save(){ if (!storageOK) return; const ok = await DB.set('state', S); if (!ok) toast('保存失败了，手机空间可能不足'); }
+
+function seed(){
+  const now = Date.now(), day = 864e5;
+  const j1 = { id: uid(), name: '产品点子', hue: 8, created: now - 9*day };
+  const j2 = { id: uid(), name: '设计参考', hue: 192, created: now - 8*day };
+  const j3 = { id: uid(), name: '生活小确幸', hue: 42, created: now - 7*day };
+  const mk = (jar, text, tags, ago) => ({ id: uid(), jarId: jar.id, text, images: [], tags: ['示例', ...tags], created: now - ago*day });
+  S.jars = [j1, j2, j3];
+  S.ideas = [
+    mk(j1, '做一个“灵感扭蛋机”App：每存一个想法，就有一颗镭射纸球掉进瓶子里。', ['App'], 6),
+    mk(j1, '番茄钟 + 养植物：专注 25 分钟，小盆栽长一片叶子。', ['效率'], 5),
+    mk(j1, '给常去的咖啡店做一张手绘集章地图。', ['手绘'], 3),
+    mk(j1, '语音备忘录自动整理成待办清单。', ['效率','AI'], 1),
+    mk(j2, '便利店小票的排版：等宽数字 + 虚线分隔，很适合做账单页面。', ['排版'], 4),
+    mk(j2, '雨天公交站的玻璃反光，可以做成卡片的高光质感。', ['质感'], 2),
+    mk(j3, '楼下面包店下午四点出炉的肉桂卷。', ['美食'], 2),
+    mk(j3, '在旧书里翻到一张 2009 年的电影票根。', ['回忆'], 1),
+  ];
+}
+
+/* ================= ui state ================= */
+const UI = { view: 'shop', jarId: null, q: '', newId: null };
+const jarById = id => S.jars.find(j => j.id === id);
+const ideasOf = id => S.ideas.filter(i => i.jarId === id).sort((a, b) => a.created - b.created);
+const allTags = () => { const m = new Map(); S.ideas.forEach(i => i.tags.forEach(t => m.set(t, (m.get(t)||0)+1)));
+  return [...m.entries()].sort((a, b) => b[1] - a[1]).map(e => e[0]); };
+
+/* hand-drawn scene pieces (colors come from CSS tokens) */
+const ART = {
+  string: '<svg class="string" viewBox="0 0 110 30" aria-hidden="true"><path d="M18 30 L55 6 L92 30"/><circle cx="55" cy="6" r="4.5"/></svg>',
+  window: `<svg class="window" viewBox="0 0 170 162" aria-hidden="true">
+    <defs><clipPath id="wGlass"><path d="M22 148V70a63 56 0 0 1 126 0v78z"/></clipPath></defs>
+    <path class="w-frame" d="M10 152V70a75 66 0 0 1 150 0v82z"/>
+    <g clip-path="url(#wGlass)">
+      <rect class="w-sky" x="0" y="0" width="170" height="162"/>
+      <g class="day"><circle class="w-sun" cx="118" cy="50" r="11"/>
+        <g class="w-cloud"><ellipse cx="52" cy="62" rx="17" ry="7"/><ellipse cx="62" cy="56" rx="10" ry="8"/><ellipse cx="44" cy="58" rx="7" ry="6"/></g>
+        <g class="w-cloud"><ellipse cx="112" cy="86" rx="13" ry="5"/><ellipse cx="118" cy="82" rx="7" ry="5"/></g></g>
+      <g class="night"><path class="w-moon" d="M120 36a14 14 0 1 0 13 20a11 11 0 1 1 -13 -20z"/>
+        <circle class="w-star" cx="48" cy="50" r="2.4"/><circle class="w-star" cx="70" cy="78" r="1.8"/><circle class="w-star" cx="100" cy="96" r="2"/></g>
+      <circle class="w-bush dk" cx="30" cy="150" r="28"/><circle class="w-bush dk" cx="140" cy="146" r="30"/>
+      <circle class="w-bush" cx="62" cy="152" r="24"/><circle class="w-bush" cx="110" cy="156" r="24"/><circle class="w-bush" cx="20" cy="132" r="14"/>
+      <path class="w-bush" d="M18 28c10 2 18 10 22 22M30 34c-6-4-8-10-6-14 6 1 8 7 6 14zM38 46c2-7 7-10 12-9-1 6-6 9-12 9z"/>
+    </g>
+    <path class="w-mull-o" d="M85 16V148M22 106H148"/><path class="w-mull" d="M85 16V148M22 106H148"/>
+    <path class="w-edge" d="M22 148V70a63 56 0 0 1 126 0v78z"/>
+    <rect class="w-sill" x="2" y="146" width="166" height="13" rx="5"/>
+    <path class="w-sprout" d="M131 130c-8-10-4-18 3-18 3 6 2 12-3 18zM135 131c4-11 12-13 16-8-3 6-9 9-16 8z"/>
+    <path class="w-pot" d="M122 130h26l-3 16h-20z"/>
+  </svg>`,
+  topdeco: `<svg class="topdeco" viewBox="0 0 150 52" aria-hidden="true">
+    <rect class="o bk1" x="4" y="40" width="44" height="10" rx="3"/><rect class="o bk2" x="8" y="31" width="38" height="9" rx="3"/><rect class="o bk3" x="12" y="22" width="30" height="9" rx="3"/>
+    <path class="steam" d="M66 20q-4-5 0-10M74 20q-4-5 0-10"/>
+    <path class="o mug" d="M60 26h22v18a5 5 0 0 1-5 5h-12a5 5 0 0 1-5-5z"/><path class="o" fill="none" d="M82 31a6 6 0 0 1 0 12"/>
+    <path class="o lf2" d="M116 30c-12-8-12-20-4-22 6 6 7 14 4 22z"/><path class="o lf" d="M118 30c2-14 12-20 18-15-3 9-9 14-18 15z"/><path class="o lf" d="M115 31c-12 0-18-7-15-12 8 0 13 5 15 12z"/>
+    <path class="o pot" d="M102 30h30l-4 20h-22z"/><rect class="o pot" x="100" y="28" width="34" height="7" rx="3"/>
+  </svg>`,
+  pothos: `<svg class="pothos" viewBox="0 0 60 240" aria-hidden="true">
+    <defs><path id="pLeaf" d="M0 0C5-9 17-8 15 3C13 11 5 13 0 20C-5 13-13 11-15 3C-17-8-5-9 0 0Z"/></defs>
+    <path class="vine" d="M28 0C40 40 16 72 30 112C42 150 20 184 30 232"/>
+    <path class="vine" d="M28 0C16 30 36 50 22 84"/>
+    <use href="#pLeaf" transform="translate(40 26) rotate(-30) scale(.8)"/>
+    <use href="#pLeaf" class="dk" transform="translate(20 56) rotate(25) scale(.85)"/>
+    <use href="#pLeaf" transform="translate(22 84) rotate(10) scale(.75)"/>
+    <use href="#pLeaf" transform="translate(38 96) rotate(-25)"/>
+    <use href="#pLeaf" class="dk" transform="translate(22 132) rotate(30) scale(.9)"/>
+    <use href="#pLeaf" transform="translate(38 168) rotate(-20) scale(.85)"/>
+    <use href="#pLeaf" class="dk" transform="translate(22 200) rotate(25) scale(.8)"/>
+    <use href="#pLeaf" transform="translate(30 226) rotate(0) scale(.7)"/>
+  </svg>`
+};
+
+/* ================= pieces ================= */
+const SVG = {
+  bow: '<svg class="bow" viewBox="0 0 40 20"><path d="M20 10 L5 2 Q-1 10 5 18 Z M20 10 L35 2 Q41 10 35 18 Z"/><circle cx="20" cy="10" r="4.5"/></svg>',
+  crown: '<svg class="crownic" viewBox="0 0 40 26"><path d="M3 22 L6 6 L14 14 L20 3 L26 14 L34 6 L37 22 Z"/></svg>',
+  spark: c => `<svg class="spark ${c}" viewBox="0 0 20 20"><path d="M10 0 Q11 9 20 10 Q11 11 10 20 Q9 11 0 10 Q9 9 10 0Z"/></svg>`,
+  search: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
+};
+function ballStyle(id){ const r = rng(hash(id)); const b = Math.floor(r()*360), rot = Math.floor(r()*360);
+  return `--b:${b};--rot:${rot}deg;--rot0:${rot}deg;--d:${(r()*6).toFixed(2)}s`; }
+
+function machineHTML(jar, { big = false, tag = 'button' } = {}){
+  const ideas = ideasOf(jar.id), c = ideas.length, lv = level(c);
+  const shown = ideas.slice(-SLOTS.length);
+  const balls = shown.map((it, i) => { const s = SLOTS[i];
+    return `<i class="ball${it.id === UI.newId ? ' drop' : ''}" style="left:${(s.x-R).toFixed(2)}%;top:${(s.y-R).toFixed(2)}%;${ballStyle(it.id)}"></i>`; }).join('');
+  const deco = (lv >= 4 ? SVG.crown : lv >= 2 ? SVG.bow : '') + (lv >= 3 ? SVG.spark('s1') + SVG.spark('s2') + SVG.spark('s3') : '');
+  const attrs = tag === 'button' ? `type="button" data-act="open" data-id="${jar.id}" aria-label="打开 ${esc(jar.name)}"` : '';
+  return `<${tag} class="machine lv${lv}${big ? ' big' : ''}" style="--h:${jar.hue}" ${attrs}>
+    <span class="deco">${deco}</span>
+    <span class="topknob"></span>
+    <span class="cap"></span>
+    <span class="globe">${balls}${c ? '' : '<span class="empty">空瓶</span>'}${c > SLOTS.length ? `<span class="more">+${c - SLOTS.length}</span>` : ''}<span class="shine"></span></span>
+    <span class="base"><span class="knob"></span><span class="chute"></span></span>
+    <span class="feet"><i></i><i></i></span>
+    ${big ? '' : `<span class="plate"><b>${esc(jar.name)}</b><small>${c} 颗灵感<span class="lv">Lv${lv}</span></small></span>`}
+  </${tag}>`;
+}
+
+function ideaCard(it, showJar){
+  const jar = jarById(it.jarId) || { hue: 0, name: '?' };
+  return `<button class="idea" type="button" data-act="idea" data-id="${it.id}">
+    <span class="mini"><i class="ball" style="${ballStyle(it.id)}"></i></span>
+    <span class="body">
+      ${it.text ? `<p class="txt">${esc(it.text)}</p>` : ''}
+      ${it.images.length ? `<span class="thumbs">${it.images.map(src => `<img src="${src}" alt="灵感截图" loading="lazy">`).join('')}</span>` : ''}
+      <span class="meta">
+        ${showJar ? `<span class="jarname" style="--h:${jar.hue}"><i class="dot"></i>${esc(jar.name)}</span>` : ''}
+        ${it.tags.map(t => `<span class="chip">#${esc(t)}</span>`).join('')}
+        <span>${fmtDate(it.created)}</span>
+      </span>
+    </span></button>`;
+}
+
+/* ================= views ================= */
+function cols(){ return innerWidth >= 640 ? 3 : 2; }
+
+function shopView(){
+  const n = cols(), cells = S.jars.map(j => `<div class="slot">${machineHTML(j)}</div>`);
+  cells.push(`<div class="slot"><button class="new-slot" type="button" data-act="newjar"><div><span>+</span>新瓶子</div></button></div>`);
+  let shelves = '';
+  for (let i = 0; i < cells.length; i += n) shelves += `<div class="shelf" style="--cols:${n}">${cells.slice(i, i+n).join('')}</div>`;
+  const hasSample = S.ideas.some(i => i.tags.includes('示例'));
+  return `${searchHTML()}
+    ${hasSample ? `<div class="notice"><span>带 #示例 标签的是演示用的灵感，可以一键清掉。</span><button type="button" data-act="clearsample">清空示例</button></div>` : ''}
+    <div class="hutch">${ART.topdeco}${ART.pothos}<div class="crown"></div>
+      <div class="hutch-body"><div class="shelves">${shelves}</div></div>
+      <div class="legs"><i></i><i></i></div></div>`;
+}
+
+function searchHTML(){
+  const tags = allTags().slice(0, 12);
+  return `<div class="search">
+    <label class="search-box">${SVG.search}<input id="q" type="search" placeholder="搜索灵感、标签、瓶子…" value="${esc(UI.q)}" autocomplete="off" enterkeyhint="search">
+    ${UI.q ? '<button class="clear-q" type="button" data-act="clearq" aria-label="清除搜索">×</button>' : ''}</label>
+    ${tags.length ? `<div class="tagrow">${tags.map(t => `<button type="button" class="tag${UI.q === '#'+t ? ' on' : ''}" data-act="tag" data-t="${esc(t)}">#${esc(t)}</button>`).join('')}</div>` : ''}
+  </div>`;
+}
+
+function searchResults(){
+  const q = UI.q.trim().toLowerCase();
+  let res;
+  if (q.startsWith('#')) { const t = q.slice(1); res = S.ideas.filter(i => i.tags.some(x => x.toLowerCase() === t)); }
+  else res = S.ideas.filter(i => (i.text || '').toLowerCase().includes(q) || i.tags.some(t => t.toLowerCase().includes(q)) || (jarById(i.jarId)?.name || '').toLowerCase().includes(q));
+  res.sort((a, b) => b.created - a.created);
+  return `${searchHTML()}<div class="list"><h3>找到 ${res.length} 个灵感</h3>
+    ${res.length ? res.map(i => ideaCard(i, true)).join('') : '<div class="empty-list">没有找到，换个关键词试试</div>'}</div>`;
+}
+
+function jarView(){
+  const jar = jarById(UI.jarId); if (!jar) { UI.view = 'shop'; return shopView(); }
+  const ideas = ideasOf(jar.id), c = ideas.length, lv = level(c);
+  const next = LEVELS[lv], prev = LEVELS[lv-1];
+  const pct = lv >= 4 ? 100 : Math.round((c - prev) / (next - prev) * 100);
+  return `<div class="topbar"><button class="iconbtn" type="button" data-act="back">‹ 回到小屋</button>
+      <button class="iconbtn" type="button" data-act="editjar">瓶子设置</button></div>
+    <div class="hero-jar" style="--h:${jar.hue}">
+      <div class="shelf" style="--cols:1"><div class="slot">${machineHTML(jar, { big: true, tag: 'div' })}</div></div>
+      <div class="jar-meta"><h2>${esc(jar.name)}</h2>
+        <p>${c} 颗灵感 · Lv${lv}${lv < 4 ? ` · 再存 ${next - c} 颗升到 Lv${lv+1}` : ' · 满级发光中'}</p>
+        <div class="progress"><i style="width:${pct}%"></i></div>
+        <p>${lv < 2 ? 'Lv2 会系上蝴蝶结' : lv < 3 ? 'Lv3 会闪起小星星' : lv < 4 ? 'Lv4 会戴上皇冠、整瓶发光' : '已经是最闪亮的瓶子啦'}</p>
+      </div>
+    </div>
+    <div class="list"><h3>瓶子里的灵感</h3>
+      ${c ? ideas.slice().reverse().map(i => ideaCard(i, false)).join('') : '<div class="empty-list">这个瓶子还是空的。点下面的“存灵感”放第一颗纸球进来。</div>'}
+    </div>`;
+}
+
+function render(){
+  const app = $('#app');
+  const focused = document.activeElement?.id === 'q', caret = focused ? document.activeElement.selectionStart : 0;
+  let html;
+  if (UI.view === 'jar') html = jarView();
+  else html = `<section class="scene"><div class="sign-hang">${ART.string}<div class="sign"><h1>灵感小屋</h1><p>${S.ideas.length} 颗灵感 · ${S.jars.length} 台扭蛋机</p></div></div>${ART.window}</section>` + (UI.q.trim() ? searchResults() : shopView());
+  app.innerHTML = `<main class="wrap">${html}</main>`;
+  if (focused) { const q = $('#q'); if (q) { q.focus(); q.setSelectionRange(caret, caret); } }
+  $('#drawBtn').lastChild.textContent = UI.view === 'jar' ? '扭这瓶' : '扭一扭';
+}
+
+/* ================= sheets ================= */
+function openLayer(html){ $('#layer').innerHTML = html; }
+function closeLayer(){ $('#layer').innerHTML = ''; }
+function sheet(inner){ openLayer(`<div class="scrim" data-act="close"><div class="sheet" role="dialog" aria-modal="true"><div class="grip"></div>${inner}</div></div>`); }
+
+let draft = null;
+function openAdd(existing){
+  const defJar = existing?.jarId || (UI.view === 'jar' ? UI.jarId : (localGet('lastJar') && jarById(localGet('lastJar')) ? localGet('lastJar') : S.jars[0]?.id));
+  draft = existing ? { id: existing.id, text: existing.text, images: [...existing.images], tags: [...existing.tags], jarId: existing.jarId }
+                   : { id: null, text: '', images: [], tags: [], jarId: defJar };
+  renderAdd();
+  setTimeout(() => $('#dText')?.focus(), 250);
+}
+function renderAdd(){
+  const sugg = allTags().filter(t => !draft.tags.includes(t)).slice(0, 10);
+  sheet(`<h2>${draft.id ? '修改这颗灵感' : '存一颗灵感'}</h2>
+    <div class="field"><label for="dText">想到了什么</label>
+      <textarea id="dText" placeholder="写下这个灵感…（也可以直接粘贴截图）">${esc(draft.text)}</textarea></div>
+    <div class="field"><span class="lab">截图 / 图片</span>
+      <div class="pics">${draft.images.map((src, i) => `<div class="pic"><img src="${src}" alt="已添加的图片"><button type="button" data-act="rmpic" data-i="${i}" aria-label="移除图片">×</button></div>`).join('')}
+        <label class="addpic"><input id="dFile" type="file" accept="image/*" multiple hidden><span><b>+</b>添加截图</span></label></div></div>
+    <div class="field"><label for="dTag">标签</label>
+      ${draft.tags.length ? `<div class="chips">${draft.tags.map((t, i) => `<span class="chip-x">#${esc(t)}<button type="button" data-act="rmtag" data-i="${i}" aria-label="删除标签">×</button></span>`).join('')}</div>` : ''}
+      <input id="dTag" type="text" placeholder="输入后按回车或空格添加" autocomplete="off" enterkeyhint="done">
+      ${sugg.length ? `<div class="tagrow">${sugg.map(t => `<button type="button" class="tag" data-act="addtag" data-t="${esc(t)}">#${esc(t)}</button>`).join('')}</div>` : ''}</div>
+    <div class="field"><span class="lab">放进哪台扭蛋机</span>
+      <div class="jarpick">${S.jars.map(j => `<button type="button" style="--h:${j.hue}" class="${j.id === draft.jarId ? 'on' : ''}" data-act="pickjar" data-id="${j.id}"><i class="dot"></i>${esc(j.name)}</button>`).join('')}
+      <button type="button" data-act="newjar-inline">+ 新瓶子</button></div></div>
+    <div class="row"><button class="btn ghost" type="button" data-act="close">取消</button>
+      <button class="btn primary" type="button" data-act="savedraft">${draft.id ? '保存修改' : '投进扭蛋机'}</button></div>`);
+}
+function syncDraft(){ const t = $('#dText'); if (t) draft.text = t.value; const g = $('#dTag'); if (g && g.value.trim()) commitTag(g.value); }
+function commitTag(v){ v.split(/[\s,，#]+/).map(s => s.trim()).filter(Boolean).forEach(t => { if (!draft.tags.includes(t)) draft.tags.push(t.slice(0, 16)); }); }
+
+async function addFiles(files){
+  syncDraft();
+  for (const f of files) { if (!f.type.startsWith('image/')) continue; try { draft.images.push(await compress(f)); } catch(e){ toast('有一张图片读不出来'); } }
+  renderAdd();
+}
+function compress(file){
+  return new Promise((res, rej) => { const url = URL.createObjectURL(file); const img = new Image();
+    img.onload = () => { const max = 1280, k = Math.min(1, max / Math.max(img.width, img.height));
+      const c = document.createElement('canvas'); c.width = Math.round(img.width*k); c.height = Math.round(img.height*k);
+      const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', .82)); };
+    img.onerror = () => { URL.revokeObjectURL(url); rej(); }; img.src = url; });
+}
+
+function saveDraft(){
+  syncDraft();
+  if (!draft.text.trim() && !draft.images.length) { toast('写点什么或者放张截图吧'); return; }
+  if (!S.jars.length) S.jars.push({ id: uid(), name: '未分类', hue: 42, created: Date.now() });
+  if (!jarById(draft.jarId)) draft.jarId = S.jars[0].id;
+  if (draft.id) {
+    const it = S.ideas.find(i => i.id === draft.id); Object.assign(it, { text: draft.text.trim(), images: draft.images, tags: draft.tags, jarId: draft.jarId });
+    closeLayer(); save(); render(); toast('已保存');
+    return;
+  }
+  const it = { id: uid(), jarId: draft.jarId, text: draft.text.trim(), images: draft.images, tags: draft.tags, created: Date.now() };
+  S.ideas.push(it); localSet('lastJar', it.jarId);
+  UI.newId = it.id; UI.q = '';
+  closeLayer(); save(); render();
+  const m = document.querySelector(`.machine[data-id="${it.jarId}"]`) || document.querySelector('.machine.big');
+  m?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
+  toast(`咕噜～放进了「${jarById(it.jarId).name}」`);
+  setTimeout(() => { UI.newId = null; }, 1200);
+}
+
+function openIdea(id){
+  const it = S.ideas.find(i => i.id === id); if (!it) return;
+  const jar = jarById(it.jarId);
+  sheet(`<div class="meta" style="margin-bottom:10px"><span class="jarname" style="--h:${jar.hue}"><i class="dot"></i>${esc(jar.name)}</span><span>${fmtDate(it.created)}</span></div>
+    ${it.text ? `<p class="full-txt">${esc(it.text)}</p>` : ''}
+    ${it.images.length ? `<div class="gallery">${it.images.map(src => `<img src="${src}" alt="灵感截图" data-act="zoom">`).join('')}</div>` : ''}
+    ${it.tags.length ? `<div class="chips" style="margin-bottom:16px">${it.tags.map(t => `<button type="button" class="tag on" data-act="tag" data-t="${esc(t)}">#${esc(t)}</button>`).join('')}</div>` : ''}
+    <div class="row"><button class="btn danger" type="button" data-act="delidea" data-id="${it.id}">删除</button>
+      <button class="btn ghost" type="button" data-act="editidea" data-id="${it.id}">修改</button>
+      <button class="btn primary" type="button" data-act="close">好的</button></div>`);
+}
+
+let jarDraft = null;
+function openJarSheet(existing, fromAdd){
+  jarDraft = existing ? { ...existing } : { id: null, name: '', hue: HUES[S.jars.length % HUES.length], fromAdd };
+  renderJarSheet(); setTimeout(() => $('#jName')?.focus(), 250);
+}
+function renderJarSheet(){
+  sheet(`<h2>${jarDraft.id ? '瓶子设置' : '摆一台新扭蛋机'}</h2>
+    <div class="field"><label for="jName">名字</label><input id="jName" type="text" maxlength="12" placeholder="比如：产品点子、旅行计划" value="${esc(jarDraft.name)}"></div>
+    <div class="field"><span class="lab">颜色</span><div class="hues">${HUES.map(h => `<button type="button" aria-label="颜色 ${h}" style="--h:${h}" class="${h === jarDraft.hue ? 'on' : ''}" data-act="hue" data-h="${h}"></button>`).join('')}</div></div>
+    <div class="row">${jarDraft.id ? `<button class="btn danger" type="button" data-act="deljar">删除瓶子</button>` : `<button class="btn ghost" type="button" data-act="${jarDraft.fromAdd ? 'backtoadd' : 'close'}">取消</button>`}
+      <button class="btn primary" type="button" data-act="savejar">${jarDraft.id ? '保存' : '摆上货架'}</button></div>`);
+}
+function saveJar(){
+  jarDraft.name = ($('#jName')?.value || '').trim();
+  if (!jarDraft.name) { toast('给瓶子起个名字吧'); return; }
+  if (jarDraft.id) { Object.assign(jarById(jarDraft.id), { name: jarDraft.name, hue: jarDraft.hue }); closeLayer(); }
+  else {
+    const j = { id: uid(), name: jarDraft.name, hue: jarDraft.hue, created: Date.now() }; S.jars.push(j);
+    if (jarDraft.fromAdd && draft) { draft.jarId = j.id; renderAdd(); } else closeLayer();
+  }
+  save(); render();
+}
+
+/* ================= the draw ================= */
+let drawTimers = [];
+function draw(){
+  const pool = UI.view === 'jar' ? ideasOf(UI.jarId) : S.ideas;
+  if (!pool.length) { toast(UI.view === 'jar' ? '这个瓶子还是空的' : '小屋里还没有灵感'); return; }
+  const it = pool[Math.floor(Math.random() * pool.length)], jar = jarById(it.jarId);
+  drawTimers.forEach(clearTimeout); drawTimers = [];
+  openLayer(`<div class="draw" data-act="close"><div class="stage" id="stage">${machineHTML(jar, { big: true, tag: 'div' })}
+    <i class="ball out" id="outBall" style="${ballStyle(it.id)}"></i><div class="stage-hint">咔哒咔哒…</div></div></div>`);
+  const T = reduced ? [0, 50, 100] : [60, 1150, 2200];
+  drawTimers.push(setTimeout(() => { $('#stage')?.classList.add('shake'); $('#stage .knob')?.classList.add('turn'); }, T[0]));
+  drawTimers.push(setTimeout(() => { $('#outBall')?.classList.add('go'); const h = $('.stage-hint'); if (h) h.textContent = '掉出来一颗！'; }, T[1]));
+  drawTimers.push(setTimeout(() => { const b = $('#outBall'); if (b) { b.classList.remove('go'); b.classList.add('pop'); } }, T[2]));
+  drawTimers.push(setTimeout(() => showReveal(it, jar), T[2] + (reduced ? 50 : 380)));
+}
+function showReveal(it, jar){
+  openLayer(`<div class="draw" data-act="close"><div class="reveal" role="dialog" aria-modal="true">
+    <div class="from" style="--h:${jar.hue}"><i class="dot"></i>来自「${esc(jar.name)}」· ${fmtDate(it.created)} 存入</div>
+    <h2>重新遇见这颗灵感</h2>
+    ${it.text ? `<p class="full-txt">${esc(it.text)}</p>` : ''}
+    ${it.images.length ? `<div class="gallery">${it.images.map(src => `<img src="${src}" alt="灵感截图" data-act="zoom">`).join('')}</div>` : ''}
+    ${it.tags.length ? `<div class="meta">${it.tags.map(t => `<span class="chip">#${esc(t)}</span>`).join('')}</div>` : ''}
+    <div class="row"><button class="btn ghost" type="button" data-act="close">收起</button>
+      <button class="btn ghost" type="button" data-act="idea" data-id="${it.id}">详情</button>
+      <button class="btn second" type="button" data-act="again">再扭一次</button></div></div></div>`);
+}
+
+/* ================= misc ================= */
+function toast(msg){ const t = document.createElement('div'); t.className = 'toast'; t.textContent = msg; document.body.appendChild(t); setTimeout(() => t.remove(), 2200); }
+function localGet(k){ try { return localStorage.getItem('inspo.' + k); } catch(e){ return null; } }
+function localSet(k, v){ try { localStorage.setItem('inspo.' + k, v); } catch(e){} }
+
+/* ================= events ================= */
+let armed = null;
+document.addEventListener('click', e => {
+  const el = e.target.closest('[data-act]'); if (!el) return;
+  const act = el.dataset.act;
+  if (act === 'close' && el !== e.target && !e.target.closest('button[data-act="close"]')) return;  // clicks inside sheet don't close it
+  const arm = (key, fn) => { if (armed === key) { armed = null; fn(); } else { armed = key; el.classList.add('armed'); el.textContent = '再点一次确认'; } };
+  switch (act) {
+    case 'close': drawTimers.forEach(clearTimeout); closeLayer(); break;
+    case 'open': UI.view = 'jar'; UI.jarId = el.dataset.id; render(); scrollTo(0, 0); break;
+    case 'back': UI.view = 'shop'; render(); scrollTo(0, 0); break;
+    case 'newjar': openJarSheet(null, false); break;
+    case 'newjar-inline': syncDraft(); openJarSheet(null, true); break;
+    case 'backtoadd': renderAdd(); break;
+    case 'editjar': openJarSheet(jarById(UI.jarId)); break;
+    case 'hue': jarDraft.name = $('#jName').value; jarDraft.hue = +el.dataset.h; renderJarSheet(); break;
+    case 'savejar': saveJar(); break;
+    case 'deljar': arm('jar' + jarDraft.id, () => { S.ideas = S.ideas.filter(i => i.jarId !== jarDraft.id); S.jars = S.jars.filter(j => j.id !== jarDraft.id);
+      UI.view = 'shop'; closeLayer(); save(); render(); toast('瓶子已经撤下货架'); }); break;
+    case 'tag': { const t = '#' + el.dataset.t; UI.q = UI.q === t ? '' : t; UI.view = 'shop'; closeLayer(); render(); break; }
+    case 'clearq': UI.q = ''; render(); break;
+    case 'clearsample': arm('sample', () => { S.ideas = S.ideas.filter(i => !i.tags.includes('示例')); save(); render(); toast('示例已清空'); }); break;
+    case 'idea': openIdea(el.dataset.id); break;
+    case 'editidea': openAdd(S.ideas.find(i => i.id === el.dataset.id)); break;
+    case 'delidea': arm('idea' + el.dataset.id, () => { S.ideas = S.ideas.filter(i => i.id !== el.dataset.id); closeLayer(); save(); render(); toast('已删除'); }); break;
+    case 'zoom': e.stopPropagation(); { const z = document.createElement('div'); z.className = 'zoom'; z.innerHTML = `<img src="${el.src}" alt="放大的截图">`; z.onclick = () => z.remove(); document.body.appendChild(z); } break;
+    case 'rmpic': syncDraft(); draft.images.splice(+el.dataset.i, 1); renderAdd(); break;
+    case 'rmtag': syncDraft(); draft.tags.splice(+el.dataset.i, 1); renderAdd(); break;
+    case 'addtag': syncDraft(); if (!draft.tags.includes(el.dataset.t)) draft.tags.push(el.dataset.t); renderAdd(); break;
+    case 'pickjar': syncDraft(); draft.jarId = el.dataset.id; renderAdd(); break;
+    case 'savedraft': saveDraft(); break;
+    case 'again': draw(); break;
+  }
+  if (!act.startsWith('del') && act !== 'clearsample' && act !== 'deljar') armed = null;
+});
+document.addEventListener('input', e => { if (e.target.id === 'q') { UI.q = e.target.value; render(); } });
+document.addEventListener('change', e => { if (e.target.id === 'dFile') addFiles([...e.target.files]); });
+document.addEventListener('keydown', e => {
+  if (e.target.id === 'dTag' && (e.key === 'Enter' || e.key === ' ' || e.key === ',')) {
+    if (e.isComposing) return; e.preventDefault(); syncDraft(); commitTag(e.target.value); e.target.value = ''; renderAdd(); setTimeout(() => $('#dTag')?.focus(), 0);
+  }
+  if (e.key === 'Escape' && $('#layer').innerHTML) { drawTimers.forEach(clearTimeout); closeLayer(); }
+});
+document.addEventListener('paste', e => {
+  const files = [...(e.clipboardData?.files || [])].filter(f => f.type.startsWith('image/'));
+  if (!files.length) return;
+  e.preventDefault();
+  if (!draft || !$('#dText')) openAdd();
+  addFiles(files);
+});
+$('#addBtn').onclick = () => openAdd();
+$('#drawBtn').onclick = () => draw();
+let lastCols = cols();
+addEventListener('resize', () => { if (cols() !== lastCols) { lastCols = cols(); render(); } });
+
+/* ================= boot ================= */
+(async () => {
+  storageOK = await DB.open();
+  const saved = storageOK ? await DB.get('state') : null;
+  if (saved && Array.isArray(saved.jars)) S = saved; else { seed(); save(); }
+  try { navigator.storage?.persist?.(); } catch(e){}
+  render();
+  if (!storageOK) toast('这个浏览器不允许本地存储，刷新后内容会丢失');
+})();
+</script>
