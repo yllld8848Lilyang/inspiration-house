@@ -314,7 +314,7 @@ textarea:focus,input[type=text]:focus{box-shadow:0 0 0 3px var(--sage)}
 
 .zoom{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.88);display:flex;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
 .zoom img{max-width:100%;max-height:100%;border-radius:8px}
-.toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:70;background:var(--cream);color:var(--ink);border:2.5px solid var(--ol);box-shadow:2px 3px 0 var(--ol-soft);padding:6px 16px;border-radius:999px;font-size:14px;max-width:calc(100% - 32px);text-align:center;animation:fade .2s}
+.toast{position:fixed;left:50%;top:calc(14px + env(safe-area-inset-top,0px));transform:translateX(-50%);z-index:70;background:var(--cream);color:var(--ink);border:2.5px solid var(--ol);box-shadow:2px 3px 0 var(--ol-soft);padding:6px 16px;border-radius:999px;font-size:14px;max-width:calc(100% - 32px);text-align:center;animation:fade .2s}
 
 
 /* ---------- toolbar, welcome, tour ---------- */
@@ -351,6 +351,44 @@ textarea:focus,input[type=text]:focus{box-shadow:0 0 0 3px var(--sage)}
 .tour-dots i.on{background:var(--coral);border-color:var(--ol);width:16px;border-radius:9px}
 .tour-dots span{margin-left:auto}
 
+/* ---------- settings, login ---------- */
+.pillbtn.gear{width:34px;padding:0;display:grid;place-items:center;overflow:hidden}
+.pillbtn.gear svg{width:18px;height:18px}
+.pillbtn.gear.me img{width:100%;height:100%;object-fit:cover}
+.pillbtn.gear.me b{font-family:var(--f-display);font-size:16px}
+.set{border-top:2px dashed var(--ol-soft);padding:12px 0}
+.set h3{margin:0 0 8px;font-size:13px;color:var(--ink-soft);font-weight:700;letter-spacing:.04em}
+.seg{display:flex;border:2.5px solid var(--ol);border-radius:999px;padding:3px;gap:3px;background:var(--cream-2)}
+.seg button{flex:1;border:0;background:transparent;border-radius:999px;padding:6px 4px;font-size:14px;color:var(--ink-soft)}
+.seg button.on{background:var(--sage);color:var(--sage-ink);font-weight:700;box-shadow:0 2px 0 var(--ol-soft)}
+.acct{display:flex;gap:12px;align-items:center;margin-bottom:10px}
+.acct>div:last-child{min-width:0}
+.acct b{display:block;overflow-wrap:anywhere}
+.avatar{flex:none;width:48px;height:48px;border-radius:50%;border:2.5px solid var(--ol);overflow:hidden;display:grid;place-items:center;background:var(--butter);color:#4a2f1d;font-family:var(--f-display);font-size:20px}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.avatar.guest{background:var(--cream-2)}
+.avatar svg{width:70%}
+.g-head,.g-body{fill:var(--ink-soft)}
+.muted{margin:2px 0 0;color:var(--ink-soft);font-size:13px}
+.muted.small{font-size:12px;margin-top:8px}
+.btn.wide{width:100%}
+.btn.gbtn{background:#fff;color:#3c4043;font-family:var(--f-body);font-size:15px;font-weight:600}
+.btn.gbtn svg{width:20px;height:20px}
+.sync{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:13px;color:var(--ink-soft)}
+.sync i{width:10px;height:10px;border-radius:50%;border:1.5px solid var(--ol);background:var(--sage)}
+.sync.busy i{background:var(--butter);animation:twinkle 1.2s ease-in-out infinite}
+.sync.off i{background:var(--cream-2)}
+.sync.err i{background:var(--coral)}
+.nudge{border-style:solid;flex-wrap:wrap}
+.nudge-btns{display:flex;gap:6px;flex:none}
+.nudge-btns button.go{background:var(--coral);color:#fff}
+.welcome-langs.col{flex-direction:column}
+.welcome-cloud{width:110px;margin:0 auto 4px}
+.welcome-cloud svg{width:100%;display:block}
+.c-body{fill:var(--sky);stroke:var(--ol);stroke-width:3;stroke-linejoin:round}
+.c-arrow{fill:none;stroke:var(--ol);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.welcome-card h1.en{font-size:26px}
+
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}
 }
@@ -366,6 +404,7 @@ textarea:focus,input[type=text]:focus{box-shadow:0 0 0 3px var(--sage)}
 </div></div>
 <div id="layer"></div>
 
+<script src="firebase-config.js" onerror="window.FIREBASE_CONFIG=null"></script>
 <script>
 /* ================= utilities ================= */
 const $ = s => document.querySelector(s);
@@ -423,6 +462,16 @@ const T = {
     saveFail: '保存失败了，手机空间可能不足', noStorage: '这个浏览器不允许本地存储，刷新后内容会丢失',
     date: t => { const d = new Date(t); return `${d.getMonth()+1}月${d.getDate()}日`; },
     langBtn: '切换到英文', helpBtn: '使用教程',
+    settings: '设置', account: '账号', guestTitle: '游客模式',
+    guestText: '灵感只保存在这台设备上。用 Google 登录后会自动备份到云端，换手机、清理浏览器都不会丢。',
+    googleBtn: '用 Google 登录', signOut: '退出登录', signOutNote: '退出后，这台设备上仍会保留一份灵感。',
+    syncOk: '已同步到云端', syncing: '正在同步…', syncOffline: '离线中，联网后会自动同步', syncErr: e => `同步出错：${e}`,
+    loginOff: '这个版本还没有开启登录。', loginFail: '登录没有成功，请再试一次', signedIn: n => `欢迎，${n}！灵感会自动同步`, signedOut: '已退出登录',
+    appearance: '外观', themeSystem: '跟随系统', themeLight: '白天', themeDark: '夜间',
+    language: '语言', tutorial: '教程', replay: '重新看一遍教程',
+    loginAskTitle: '要登录吗？', loginAskText: '用 Google 登录后，灵感会自动备份到云端，换手机也不会丢。不登录也没关系，可以先用游客模式。',
+    guestBtn: '先当游客', nudge: '你在用游客模式，灵感只存在这台设备上。', nudgeBtn: '登录备份', nudgeClose: '不再提示',
+
     tourSkip: '跳过', tourNext: '下一步', tourDone: '开始使用', tourStep: (i, n) => `${i} / ${n}`,
     tour: [
       ['欢迎来到灵感小屋！', '这是一间收藏灵感的小店。花 30 秒认识一下它怎么用吧。'],
@@ -432,7 +481,7 @@ const T = {
       ['搜索和标签', '在搜索框里找文字、标签或瓶子名；点下面的 # 标签可以快速筛选。'],
       ['越存越闪亮', '扭蛋机会升级：存满 3 颗系上蝴蝶结，6 颗闪起小星星，10 颗戴上皇冠、整瓶发光。'],
       ['需要新分类？', '点这里摆一台新扭蛋机，起个名字、选个颜色就好。'],
-      ['随时切换语言或重看教程', '右上角可以切换中文 / English，点「?」可以再看一遍教程。好啦，开始收集灵感吧！']
+      ['右上角的小工具', '「中/EN」切换语言，「?」重看教程，齿轮里可以换白天 / 夜间模式、登录 Google 备份灵感。好啦，开始收集灵感吧！']
     ]
   },
   en: {
@@ -461,6 +510,16 @@ const T = {
     saveFail: 'Couldn’t save. Your phone may be low on space.', noStorage: 'This browser blocks local storage, so ideas will be lost on refresh',
     date: t => new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }),
     langBtn: 'Switch to Chinese', helpBtn: 'How to use',
+    settings: 'Settings', account: 'Account', guestTitle: 'Guest mode',
+    guestText: 'Your ideas live only on this device. Sign in with Google to back them up to the cloud, so they survive a new phone or a cleared browser.',
+    googleBtn: 'Sign in with Google', signOut: 'Sign out', signOutNote: 'After you sign out, a copy of your ideas stays on this device.',
+    syncOk: 'Synced to the cloud', syncing: 'Syncing…', syncOffline: 'Offline. Will sync when you’re back online.', syncErr: e => `Sync error: ${e}`,
+    loginOff: 'Sign-in isn’t set up in this version yet.', loginFail: 'Sign-in didn’t work. Please try again.', signedIn: n => `Welcome, ${n}! Your ideas will sync automatically.`, signedOut: 'Signed out',
+    appearance: 'Appearance', themeSystem: 'System', themeLight: 'Day', themeDark: 'Night',
+    language: 'Language', tutorial: 'Tutorial', replay: 'Replay the tour',
+    loginAskTitle: 'Want to sign in?', loginAskText: 'Sign in with Google and your ideas back up to the cloud automatically. No account? No problem, you can use guest mode.',
+    guestBtn: 'Continue as guest', nudge: 'You’re in guest mode, so ideas live only on this device.', nudgeBtn: 'Sign in to back up', nudgeClose: 'Dismiss',
+
     tourSkip: 'Skip', tourNext: 'Next', tourDone: 'Let’s go', tourStep: (i, n) => `${i} / ${n}`,
     tour: [
       ['Welcome to Inspiration House!', 'A little shop for keeping your ideas. Take 30 seconds to see how it works.'],
@@ -470,7 +529,7 @@ const T = {
       ['Search and tags', 'Search text, tags or machine names. Tap a # tag below the box to filter quickly.'],
       ['Machines level up', '3 ideas earn a bow, 6 make it sparkle, and 10 give it a crown and a golden glow.'],
       ['Need a new category?', 'Tap here to set up a new machine. Just give it a name and a color.'],
-      ['Switch language or replay this tour', 'Use 中/EN at the top to switch language, and “?” to see this tour again. Now go collect some ideas!']
+      ['Your top-corner tools', '中/EN switches language, “?” replays this tour, and the gear has day / night mode and Google sign-in for backups. Now go collect some ideas!']
     ]
   }
 };
@@ -507,7 +566,8 @@ const DB = {
 };
 let S = { jars: [], ideas: [] };
 let storageOK = false;
-async function save(){ if (!storageOK) return; const ok = await DB.set('state', S); if (!ok) toast(t('saveFail')); }
+async function saveLocal(){ if (!storageOK) return; const ok = await DB.set('state', S); if (!ok) toast(t('saveFail')); }
+function save(){ saveLocal(); push(); }
 
 function seed(){
   const now = Date.now(), day = 864e5;
@@ -562,6 +622,8 @@ const ART = {
     <path class="o lf2" d="M116 30c-12-8-12-20-4-22 6 6 7 14 4 22z"/><path class="o lf" d="M118 30c2-14 12-20 18-15-3 9-9 14-18 15z"/><path class="o lf" d="M115 31c-12 0-18-7-15-12 8 0 13 5 15 12z"/>
     <path class="o pot" d="M102 30h30l-4 20h-22z"/><rect class="o pot" x="100" y="28" width="34" height="7" rx="3"/>
   </svg>`,
+  cloud: `<svg viewBox="0 0 120 70"><path class="c-body" d="M30 60a18 18 0 0 1-2-36 24 24 0 0 1 45-8 18 18 0 0 1 29 14 15 15 0 0 1-2 30z"/><path class="c-arrow" d="M60 50V30m-9 9 9-9 9 9"/></svg>`,
+  guest: `<svg viewBox="0 0 40 40"><circle class="g-head" cx="20" cy="15" r="7"/><path class="g-body" d="M7 35c1-8 6-12 13-12s12 4 13 12z"/></svg>`,
   pothos: `<svg class="pothos" viewBox="0 0 60 240" aria-hidden="true">
     <defs><path id="pLeaf" d="M0 0C5-9 17-8 15 3C13 11 5 13 0 20C-5 13-13 11-15 3C-17-8-5-9 0 0Z"/></defs>
     <path class="vine" d="M28 0C40 40 16 72 30 112C42 150 20 184 30 232"/>
@@ -582,6 +644,8 @@ const SVG = {
   bow: '<svg class="bow" viewBox="0 0 40 20"><path d="M20 10 L5 2 Q-1 10 5 18 Z M20 10 L35 2 Q41 10 35 18 Z"/><circle cx="20" cy="10" r="4.5"/></svg>',
   crown: '<svg class="crownic" viewBox="0 0 40 26"><path d="M3 22 L6 6 L14 14 L20 3 L26 14 L34 6 L37 22 Z"/></svg>',
   spark: c => `<svg class="spark ${c}" viewBox="0 0 20 20"><path d="M10 0 Q11 9 20 10 Q11 11 10 20 Q9 11 0 10 Q9 9 10 0Z"/></svg>`,
+  gear: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
+  google: '<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2A11.9 11.9 0 0 1 24 36c-5.2 0-9.6-3.3-11.3-7.9l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3a12 12 0 0 1-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>',
   search: '<svg viewBox="0 0 24 24" fill="none" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>'
 };
 function ballStyle(id){ const r = rng(hash(id)); const b = Math.floor(r()*360), rot = Math.floor(r()*360);
@@ -630,6 +694,7 @@ function shopView(){
   for (let i = 0; i < cells.length; i += n) shelves += `<div class="shelf" style="--cols:${n}">${cells.slice(i, i+n).join('')}</div>`;
   const hasSample = S.ideas.some(isSample);
   return `${searchHTML()}
+    ${Sync.avail && !Sync.user && !localGet('nudgeOff') && S.ideas.some(i => !isSample(i)) ? `<div class="notice nudge"><span>${t('nudge')}</span><span class="nudge-btns"><button type="button" class="go" data-act="signin">${t('nudgeBtn')}</button><button type="button" data-act="nudgeoff">${t('nudgeClose')}</button></span></div>` : ''}
     ${hasSample ? `<div class="notice"><span>${t('sampleNotice')}</span><button type="button" data-act="clearsample">${t('clearSample')}</button></div>` : ''}
     <div class="hutch">${ART.topdeco}${ART.pothos}<div class="crown"></div>
       <div class="hutch-body"><div class="shelves">${shelves}</div></div>
@@ -732,7 +797,10 @@ function compress(file){
     img.onload = () => { const max = 1280, k = Math.min(1, max / Math.max(img.width, img.height));
       const c = document.createElement('canvas'); c.width = Math.round(img.width*k); c.height = Math.round(img.height*k);
       const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
-      URL.revokeObjectURL(url); res(c.toDataURL('image/jpeg', .82)); };
+      URL.revokeObjectURL(url);
+      let q = .82, out = c.toDataURL('image/jpeg', q);
+      while (out.length > 850000 && q > .4) { q -= .12; out = c.toDataURL('image/jpeg', q); }   // keep each image under the cloud's 1 MB doc limit
+      res(out); };
     img.onerror = () => { URL.revokeObjectURL(url); rej(); }; img.src = url; });
 }
 
@@ -827,7 +895,8 @@ function localSet(k, v){ try { localStorage.setItem('inspo.' + k, v); } catch(e)
 function toolbarHTML(){
   return `<div class="toolbar">
     <button class="pillbtn lang" id="langBtn" type="button" data-act="lang" aria-label="${t('langBtn')}"><span class="${LANG === 'zh' ? 'on' : ''}">中</span><span class="${LANG === 'en' ? 'on' : ''}">EN</span></button>
-    <button class="pillbtn help" id="helpBtn" type="button" data-act="help" aria-label="${t('helpBtn')}">?</button></div>`;
+    <button class="pillbtn help" id="helpBtn" type="button" data-act="help" aria-label="${t('helpBtn')}">?</button>
+    <button class="pillbtn gear${Sync.user ? ' me' : ''}" id="setBtn" type="button" data-act="settings" aria-label="${t('settings')}">${Sync.user ? avatarHTML(Sync.user) : SVG.gear}</button></div>`;
 }
 function setLang(l){
   if (l === LANG) return;
@@ -848,11 +917,204 @@ function showWelcome(){
     <p class="welcome-note">之后可以随时在右上角切换 · You can switch any time</p></div>`;
   document.body.appendChild(w);
 }
-function chooseLang(l){
+async function chooseLang(l){
   LANG = l; S.lang = l; localSet('lang', l);
   if (pendingSeed) { seed(); pendingSeed = false; }
-  save(); document.getElementById('welcome')?.remove(); render();
+  save(); render();
+  await Promise.race([Sync.init, new Promise(r => setTimeout(r, 4000))]);
+  if (Sync.avail && !Sync.user) { showLoginAsk(); return; }
+  finishWelcome();
+}
+function finishWelcome(){
+  document.getElementById('welcome')?.remove();
   if (!localGet('tourDone')) setTimeout(startTour, 350);
+}
+function showLoginAsk(){
+  const card = document.querySelector('#welcome .welcome-card'); if (!card) return finishWelcome();
+  card.innerHTML = `<div class="welcome-cloud" aria-hidden="true">${ART.cloud}</div>
+    <h1 id="wTitle" class="${LANG}">${t('loginAskTitle')}</h1>
+    <p>${t('loginAskText')}</p>
+    <div class="welcome-langs col">
+      <button class="btn gbtn" type="button" data-act="signin-welcome">${SVG.google}${t('googleBtn')}</button>
+      <button class="btn ghost" type="button" data-act="guest">${t('guestBtn')}</button></div>`;
+}
+
+/* ================= theme ================= */
+function applyTheme(){
+  const m = localGet('theme') || 'system', root = document.documentElement;
+  if (m === 'system') delete root.dataset.theme; else root.dataset.theme = m;
+  requestAnimationFrame(() => { const c = getComputedStyle(root).getPropertyValue('--wall').trim();
+    document.querySelectorAll('meta[name="theme-color"]').forEach(x => x.setAttribute('content', c)); });
+}
+matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', applyTheme);
+
+/* ================= settings sheet ================= */
+function avatarHTML(u){
+  return u.photo ? `<img src="${esc(u.photo)}" alt="" referrerpolicy="no-referrer">` : `<b>${esc((u.name || u.email || '?').trim()[0] || '?')}</b>`;
+}
+function syncStatus(){
+  if (Sync.err) return ['err', t('syncErr', Sync.err)];
+  if (!navigator.onLine) return ['off', t('syncOffline')];
+  if (!Sync.ready || Sync.pending) return ['busy', t('syncing')];
+  return ['ok', t('syncOk')];
+}
+function openSettings(){
+  const theme = localGet('theme') || 'system', u = Sync.user;
+  const seg = (name, cur, opts) => `<div class="seg" role="radiogroup">${opts.map(([v, label]) => `<button type="button" role="radio" aria-checked="${v === cur}" class="${v === cur ? 'on' : ''}" data-act="${name}" data-v="${v}">${label}</button>`).join('')}</div>`;
+  let acct;
+  if (!Sync.avail) acct = `<p class="muted">${t('loginOff')}</p>`;
+  else if (!u) acct = `<div class="acct"><div class="avatar guest">${ART.guest}</div><div><b>${t('guestTitle')}</b><p class="muted">${t('guestText')}</p></div></div>
+      <button class="btn gbtn wide" type="button" data-act="signin">${SVG.google}${t('googleBtn')}</button>`;
+  else { const [k, msg] = syncStatus();
+    acct = `<div class="acct"><div class="avatar">${avatarHTML(u)}</div><div><b>${esc(u.name || u.email || '')}</b><p class="muted">${esc(u.email || '')}</p></div></div>
+      <p class="sync ${k}" id="syncLine"><i></i>${msg}</p>
+      <button class="btn ghost wide" type="button" data-act="signout">${t('signOut')}</button><p class="muted small">${t('signOutNote')}</p>`; }
+  sheet(`<h2>${t('settings')}</h2>
+    <section class="set"><h3>${t('account')}</h3>${acct}</section>
+    <section class="set"><h3>${t('appearance')}</h3>${seg('theme', theme, [['system', t('themeSystem')], ['light', t('themeLight')], ['dark', t('themeDark')]])}</section>
+    <section class="set"><h3>${t('language')}</h3>${seg('setlang', LANG, [['zh', '中文'], ['en', 'English']])}</section>
+    <section class="set"><h3>${t('tutorial')}</h3><button class="btn ghost wide" type="button" data-act="help">${t('replay')}</button></section>
+    <div class="row"><button class="btn primary" type="button" data-act="close">${t('ok')}</button></div>`);
+}
+function renderSync(){
+  const line = document.getElementById('syncLine'); if (!line) return;
+  const [k, msg] = syncStatus(); line.className = 'sync ' + k; line.innerHTML = `<i></i>${esc(msg)}`;
+}
+addEventListener('online', renderSync); addEventListener('offline', renderSync);
+
+/* ================= cloud sync (Google sign-in via Firebase) =================
+   Local IndexedDB stays the source the UI reads. When signed in, every save()
+   pushes changed jars/ideas to Firestore, and remote changes stream back in.
+   Last write wins per record; deletes are kept as tombstones so other devices see them.
+   Cloud layout: users/{uid}/jars/{id}, users/{uid}/ideas/{id}, users/{uid}/images/{hash} */
+const Sync = { fb: null, avail: false, user: null, ready: false, pending: 0, err: null, unsubs: [], queue: Promise.resolve(), init: null };
+const imgIds = new Map();
+function imgId(d){
+  let v = imgIds.get(d); if (v) return v;
+  let a = 2166136261, b = 5381;
+  for (let i = 0; i < d.length; i++){ const c = d.charCodeAt(i); a = Math.imul(a ^ c, 16777619); b = (Math.imul(b, 33) + c) | 0; }
+  v = (a >>> 0).toString(36) + (b >>> 0).toString(36) + d.length.toString(36); imgIds.set(d, v); return v;
+}
+const sigJ = j => JSON.stringify([j.name, j.hue, j.created]);
+const sigI = i => JSON.stringify([i.jarId, i.text, i.tags, i.created, i.images.map(imgId)]);
+const jarSyncable = j => j.sk == null || !!S._sync?.map['j:' + j.id] || S.ideas.some(i => i.jarId === j.id && !isSample(i));
+
+async function firebaseAdapter(cfg){
+  const base = 'https://www.gstatic.com/firebasejs/10.12.2/';
+  const [{ initializeApp }, A, F] = await Promise.all([import(base + 'firebase-app.js'), import(base + 'firebase-auth.js'), import(base + 'firebase-firestore.js')]);
+  const app = initializeApp(cfg), auth = A.getAuth(app);
+  let db; try { db = F.initializeFirestore(app, { localCache: F.persistentLocalCache({ tabManager: F.persistentMultipleTabManager() }) }); } catch(e){ db = F.getFirestore(app); }
+  A.getRedirectResult(auth).catch(() => {});
+  return {
+    onAuth: cb => A.onAuthStateChanged(auth, u => cb(u && { uid: u.uid, name: u.displayName, email: u.email, photo: u.photoURL })),
+    async signIn(){
+      const prov = new A.GoogleAuthProvider(); prov.setCustomParameters({ prompt: 'select_account' });
+      try { await A.signInWithPopup(auth, prov); }
+      catch(e){
+        if (e.code === 'auth/popup-closed-by-user' || e.code === 'auth/cancelled-popup-request') return;
+        if (e.code === 'auth/popup-blocked' || e.code === 'auth/operation-not-supported-in-this-environment') return A.signInWithRedirect(auth, prov);
+        throw e;
+      }
+    },
+    signOut: () => A.signOut(auth),
+    listen: (uid, col, cb, onErr) => F.onSnapshot(F.collection(db, 'users', uid, col),
+      snap => cb(snap.docChanges().map(c => ({ id: c.doc.id, data: c.doc.data(), local: c.doc.metadata.hasPendingWrites }))), onErr),
+    put: (uid, col, id, data) => F.setDoc(F.doc(db, 'users', uid, col, id), data),
+    get: async (uid, col, id) => { const d = await F.getDoc(F.doc(db, 'users', uid, col, id)); return d.exists() ? d.data() : null; }
+  };
+}
+
+async function initSync(){
+  const cfg = window.FIREBASE_CONFIG;
+  try {
+    if (window.__FB_MOCK) Sync.fb = window.__FB_MOCK;
+    else if (cfg && cfg.apiKey) Sync.fb = await firebaseAdapter(cfg);
+  } catch(e){ Sync.fb = null; }
+  Sync.avail = !!Sync.fb;
+  if (!Sync.avail) return;
+  Sync.fb.onAuth(u => {
+    if (u && (!Sync.user || Sync.user.uid !== u.uid)) { startSync(u); if (Sync.justSignedIn) { Sync.justSignedIn = false; toast(t('signedIn', u.name || u.email || '')); } }
+    else if (!u && Sync.user) stopSync();
+    render(); if ($('#layer .sheet .set')) openSettings();
+  });
+  render();
+}
+function startSync(user){
+  stopListeners();
+  Sync.user = user; Sync.ready = false; Sync.err = null;
+  if (!S._sync || S._sync.uid !== user.uid) S._sync = { uid: user.uid, map: {}, imgs: {} };
+  const first = { jars: false, ideas: false };
+  Sync.unsubs = ['jars', 'ideas'].map(col => Sync.fb.listen(user.uid, col, changes => {
+    Sync.queue = Sync.queue.then(() => applyRemote(col, changes)).catch(e => { Sync.err = e.code || String(e); }).then(() => {
+      if (!first[col]) { first[col] = true; if (first.jars && first.ideas) { Sync.ready = true; push(); render(); renderSync(); } }
+    });
+  }, e => { Sync.err = e.code || String(e); renderSync(); }));
+}
+function stopListeners(){ Sync.unsubs.forEach(f => { try { f(); } catch(e){} }); Sync.unsubs = []; }
+function stopSync(){ stopListeners(); Sync.user = null; Sync.ready = false; S._sync = null; saveLocal(); }
+
+async function getImg(id){
+  for (const it of S.ideas) for (const d of it.images) if (imgId(d) === id) return d;
+  const r = await Sync.fb.get(Sync.user.uid, 'images', id);
+  if (r && r.d) { S._sync.imgs[id] = 1; imgIds.set(r.d, id); return r.d; }
+  return null;
+}
+async function applyRemote(col, changes){
+  if (!Sync.user || !S._sync) return;
+  const M = S._sync.map, pre = col === 'jars' ? 'j:' : 'i:';
+  let changed = false;
+  for (const c of changes){
+    if (c.local) continue;
+    const d = c.data, key = pre + c.id, list = () => col === 'jars' ? S.jars : S.ideas;
+    let local = list().find(x => x.id === c.id);
+    if (d.deleted){
+      if (local && (local.updated || 0) <= d.updated){
+        if (col === 'jars') S.jars = S.jars.filter(x => x.id !== c.id); else S.ideas = S.ideas.filter(x => x.id !== c.id);
+        changed = true;
+      }
+      delete M[key]; continue;
+    }
+    if (!local && M[key]) continue;                         // deleted here; tombstone goes out on next push
+    if (local && (local.updated || 0) > d.updated) continue; // ours is newer
+    let rec;
+    if (col === 'jars') rec = { id: c.id, name: d.name, hue: d.hue, created: d.created, updated: d.updated };
+    else { const imgs = await Promise.all((d.imgs || []).map(getImg));
+      rec = { id: c.id, jarId: d.jarId, text: d.text || '', tags: d.tags || [], created: d.created, updated: d.updated, images: imgs.filter(Boolean) }; }
+    const sig = col === 'jars' ? sigJ(rec) : sigI(rec);
+    local = list().find(x => x.id === c.id);                  // re-read: images may have taken a while
+    if (local && (col === 'jars' ? sigJ(local) : sigI(local)) === sig) { local.updated = d.updated; M[key] = sig; continue; }
+    if (local) Object.assign(local, rec); else list().push(rec);
+    M[key] = sig; changed = true;
+  }
+  if (changed) { await saveLocal(); render(); }
+}
+function push(){
+  if (!Sync.ready || !Sync.user || !S._sync) return;
+  const uid = Sync.user.uid, M = S._sync.map, I = S._sync.imgs, live = new Set(), now = Date.now();
+  const put = (col, id, data) => { Sync.pending++; renderSync();
+    Sync.fb.put(uid, col, id, data).then(() => { Sync.err = null; }, e => { Sync.err = e.code || String(e); }).finally(() => { Sync.pending--; renderSync(); }); };
+  for (const j of S.jars){
+    if (!jarSyncable(j)) continue;
+    const k = 'j:' + j.id, sg = sigJ(j); live.add(k);
+    if (M[k] !== sg){ j.updated = now; M[k] = sg; put('jars', j.id, { name: j.name, hue: j.hue, created: j.created, updated: now, deleted: false }); }
+  }
+  for (const i of S.ideas){
+    if (isSample(i)) continue;
+    const k = 'i:' + i.id, sg = sigI(i); live.add(k);
+    if (M[k] !== sg){
+      i.updated = now; M[k] = sg;
+      const ids = i.images.map(imgId);
+      i.images.forEach((d, n) => { if (!I[ids[n]]) { I[ids[n]] = 1; put('images', ids[n], { d }); } });
+      put('ideas', i.id, { jarId: i.jarId, text: i.text, tags: i.tags, created: i.created, updated: now, imgs: ids, deleted: false });
+    }
+  }
+  for (const k of Object.keys(M)) if (!live.has(k)) { put(k[0] === 'j' ? 'jars' : 'ideas', k.slice(2), { deleted: true, updated: now }); delete M[k]; }
+  saveLocal();
+}
+async function signIn(){
+  if (!Sync.avail) { toast(t('loginOff')); return; }
+  try { Sync.justSignedIn = true; await Sync.fb.signIn(); }
+  catch(e){ Sync.justSignedIn = false; toast(t('loginFail')); }
 }
 
 const TOUR_TARGETS = [null, '.hutch .machine', '#addBtn', '#drawBtn', '.search', '.hutch .plate', '.new-slot', '.toolbar'];
@@ -931,10 +1193,18 @@ document.addEventListener('click', e => {
     case 'savedraft': saveDraft(); break;
     case 'again': draw(); break;
     case 'lang': setLang(LANG === 'zh' ? 'en' : 'zh'); break;
-    case 'help': startTour(); break;
+    case 'help': closeLayer(); startTour(); break;
     case 'pick': chooseLang(el.dataset.l); break;
     case 'tour-next': tourGo(tourI + 1); break;
     case 'tour-skip': endTour(); break;
+    case 'settings': openSettings(); break;
+    case 'theme': localSet('theme', el.dataset.v); applyTheme(); openSettings(); break;
+    case 'setlang': setLang(el.dataset.v); openSettings(); break;
+    case 'signin': signIn(); break;
+    case 'signin-welcome': finishWelcome(); signIn(); break;
+    case 'guest': finishWelcome(); break;
+    case 'signout': Sync.fb.signOut().then(() => { toast(t('signedOut')); openSettings(); }); break;
+    case 'nudgeoff': localSet('nudgeOff', '1'); render(); break;
   }
   if (!act.startsWith('del') && act !== 'clearsample' && act !== 'deljar') armed = null;
 });
@@ -960,6 +1230,7 @@ let lastCols = cols();
 addEventListener('resize', () => { if (cols() !== lastCols) { lastCols = cols(); render(); } });
 
 /* ================= boot ================= */
+applyTheme();
 (async () => {
   storageOK = await DB.open();
   const saved = storageOK ? await DB.get('state') : null;
@@ -972,6 +1243,7 @@ addEventListener('resize', () => { if (cols() !== lastCols) { lastCols = cols();
   if (!chosen) showWelcome();
   else { if (pendingSeed) { pendingSeed = false; save(); } if (!localGet('tourDone')) setTimeout(startTour, 350); }
   if (!storageOK) toast(t('noStorage'));
+  Sync.init = initSync();
 })();
 </script>
 <script>
