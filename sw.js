@@ -1,6 +1,6 @@
 // 灵感小屋 service worker: keeps the app working offline.
 // Bump VERSION whenever index.html changes so phones pick up the new version.
-const VERSION = 'v1';
+const VERSION = 'v2';
 const APP = `app-${VERSION}`;
 const FONTS = 'fonts';
 const SHELL = ['./', 'index.html', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png', 'icons/apple-touch-icon.png'];

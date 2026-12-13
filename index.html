@@ -16,7 +16,7 @@
 <meta name="apple-mobile-web-app-title" content="灵感小屋">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=ZCOOL+KuaiLe&display=swap">
 <style>
 /* base reset (what the artifact viewer used to provide) */
 :root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
@@ -37,7 +37,7 @@ img{max-width:100%}
   --gold:#f7c95a; --gold-edge:#b98320; --chute:#4a2f22; --glass:rgba(222,246,240,.6);
   --mach-s:60%; --mach-l:79%; --mach-d:62%;
   --day:1; --night:0; --scrim:rgba(60,38,24,.45); --shadow:rgba(90,58,38,.25);
-  --f-display:"ZCOOL KuaiLe","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  --f-display:"Fredoka","ZCOOL KuaiLe","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
   --f-body:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Noto Sans SC","Microsoft YaHei",system-ui,sans-serif;
 }
 @media (prefers-color-scheme: dark){ :root:not([data-theme="light"]){
@@ -87,6 +87,7 @@ main{overflow-x:clip;padding-bottom:calc(120px + env(safe-area-inset-bottom,0px)
   border:3px solid var(--ol);border-radius:16px;box-shadow:3px 4px 0 var(--ol-soft),inset 0 -5px 0 var(--wood-dark)}
 .sign h1{margin:0;font-family:var(--f-display);font-weight:400;font-size:30px;line-height:1.15;letter-spacing:.1em;color:var(--cream);
   -webkit-text-stroke:1px var(--ol);paint-order:stroke fill;text-shadow:0 2px 0 var(--ol)}
+.sign h1.en{font-size:23px;letter-spacing:.03em;font-weight:600}
 .sign p{margin:3px 0 0;font-size:12px;color:var(--ol);font-weight:600;font-variant-numeric:tabular-nums}
 .window{width:100%;height:auto;display:block;filter:drop-shadow(3px 4px 0 var(--ol-soft))}
 .w-frame{fill:var(--cream);stroke:var(--ol);stroke-width:3}
@@ -182,7 +183,7 @@ main{overflow-x:clip;padding-bottom:calc(120px + env(safe-area-inset-bottom,0px)
 .feet{display:flex;justify-content:space-between;width:66%;margin-top:-3px}
 .feet i{width:20%;height:9px;background:hsl(var(--h) var(--mach-s) var(--mach-d));border:3px solid var(--ol);border-top:0;border-radius:0 0 8px 8px}
 .plate{position:relative;margin-top:6px;max-width:100%;text-align:center;line-height:1.2;background:var(--cream);border:2.5px solid var(--ol);border-radius:10px;padding:3px 10px 4px}
-.plate b{display:block;font-family:var(--f-display);font-weight:400;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--ink)}
+.plate b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;font-family:var(--f-display);font-weight:400;font-size:15px;line-height:1.15;color:var(--ink)}
 .plate small{font-size:11px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
 .lv{display:inline-block;margin-left:4px;padding:0 5px;border-radius:6px;border:1.5px solid var(--ol);background:hsl(var(--h) 70% 80%);color:#3b2620;font-weight:700;font-size:10px}
 
@@ -315,6 +316,41 @@ textarea:focus,input[type=text]:focus{box-shadow:0 0 0 3px var(--sage)}
 .zoom img{max-width:100%;max-height:100%;border-radius:8px}
 .toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:70;background:var(--cream);color:var(--ink);border:2.5px solid var(--ol);box-shadow:2px 3px 0 var(--ol-soft);padding:6px 16px;border-radius:999px;font-size:14px;max-width:calc(100% - 32px);text-align:center;animation:fade .2s}
 
+
+/* ---------- toolbar, welcome, tour ---------- */
+.toolbar{display:flex;gap:8px;width:max-content;margin:10px 0 -6px auto;border-radius:999px}
+.pillbtn{border:2.5px solid var(--ol);background:var(--cream);color:var(--ink);border-radius:999px;height:34px;box-shadow:2px 3px 0 var(--ol-soft);font-weight:700;font-size:13px}
+.pillbtn.help{width:34px;padding:0;font-family:var(--f-display);font-size:17px}
+.pillbtn.lang{display:inline-flex;align-items:center;padding:3px;gap:2px}
+.pillbtn.lang span{padding:2px 9px;border-radius:999px;color:var(--ink-soft)}
+.pillbtn.lang span.on{background:var(--sage);color:var(--sage-ink)}
+.welcome{position:fixed;inset:0;z-index:90;display:flex;align-items:center;justify-content:center;background:var(--scrim);
+  padding:20px max(16px,env(safe-area-inset-right,0px)) 20px max(16px,env(safe-area-inset-left,0px));animation:fade .3s}
+.welcome-card{width:100%;max-width:360px;text-align:center;background:var(--cream);border:3px solid var(--ol);border-radius:26px;padding:26px 22px 20px;box-shadow:5px 6px 0 var(--ol);animation:revealIn .5s cubic-bezier(.2,1.3,.4,1)}
+.welcome-balls{position:relative;height:58px;margin-bottom:6px}
+.welcome-balls .ball{width:46px;top:6px;border:2.5px solid var(--ol)}
+.welcome-balls .ball:nth-child(1){left:calc(50% - 72px);top:14px}.welcome-balls .ball:nth-child(2){left:calc(50% - 23px);top:0}.welcome-balls .ball:nth-child(3){left:calc(50% + 26px);top:14px}
+.welcome-card h1{margin:0;font-family:var(--f-display);font-weight:400;font-size:30px;line-height:1.2}
+.welcome-card h1 small{display:block;font-size:15px;color:var(--ink-soft);letter-spacing:.04em}
+.welcome-card p{margin:14px 0 0;color:var(--ink)}
+.welcome-langs{display:flex;gap:10px;margin-top:16px}
+.welcome-langs .btn{flex:1}
+.welcome-card .welcome-note{font-size:12px;color:var(--ink-soft)}
+.tour{position:fixed;inset:0;z-index:85}
+.tour.dim{background:var(--scrim)}
+.tour-hole{position:fixed;border-radius:18px;border:3px dashed var(--cream);box-shadow:0 0 0 9999px var(--scrim);pointer-events:none;transition:all .3s cubic-bezier(.3,1,.4,1)}
+.tour-card{position:fixed;width:min(360px,calc(100% - 32px));background:var(--cream);border:3px solid var(--ol);border-radius:20px;padding:14px 16px 16px;box-shadow:4px 5px 0 var(--ol);transition:top .3s,left .3s}
+.tour-card.center{left:50%!important;top:50%!important;transform:translate(-50%,-50%)}
+.tour-card h2{margin:6px 0 4px;font-family:var(--f-display);font-weight:600;font-size:20px;line-height:1.25}
+.tour-card p{margin:0 0 12px;font-size:14px}
+.tour-card .row{justify-content:flex-end}
+.tour-card .btn{font-size:15px;padding:7px 14px}
+.tour-card .btn.primary{flex:0 1 auto}
+.tour-dots{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.tour-dots i{width:7px;height:7px;border-radius:50%;background:var(--cream-2);border:1.5px solid var(--ol-soft)}
+.tour-dots i.on{background:var(--coral);border-color:var(--ol);width:16px;border-radius:9px}
+.tour-dots span{margin-left:auto}
+
 @media (prefers-reduced-motion: reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important}
 }
@@ -324,9 +360,9 @@ textarea:focus,input[type=text]:focus{box-shadow:0 0 0 3px var(--sage)}
 <div id="app"></div>
 <div class="counter"><div class="wrap">
   <button class="btn second" id="drawBtn" type="button">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 4v16"/></svg>扭一扭</button>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><path d="M12 4v16"/></svg><span>扭一扭</span></button>
   <button class="btn primary" id="addBtn" type="button">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>存灵感</button>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg><span>存灵感</span></button>
 </div></div>
 <div id="layer"></div>
 
@@ -337,7 +373,6 @@ const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt
 const uid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
 function hash(s){let h=2166136261;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,16777619)}return h>>>0}
 function rng(seed){return()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-const fmtDate = t => { const d = new Date(t); return `${d.getMonth()+1}月${d.getDate()}日`; };
 const HUES = [8, 28, 44, 88, 150, 192, 222, 330];
 const LEVELS = [0, 3, 6, 10];               // Lv1..Lv4 thresholds
 const level = c => c >= 10 ? 4 : c >= 6 ? 3 : c >= 3 ? 2 : 1;
@@ -360,6 +395,104 @@ const SLOTS = (() => {
   return out;
 })();
 
+/* ================= language ================= */
+const T = {
+  zh: {
+    appName: '灵感小屋',
+    signSub: (n, m) => `${n} 颗灵感 · ${m} 台扭蛋机`,
+    draw: '扭一扭', drawJar: '扭这瓶', add: '存灵感',
+    openJar: n => `打开 ${n}`, empty: '空瓶', plateCount: c => `${c} 颗灵感`, shotAlt: '灵感截图',
+    newJar: '新瓶子', sampleNotice: '带 #示例 标签的是演示用的灵感，可以一键清掉。', clearSample: '清空示例',
+    searchPh: '搜索灵感、标签、瓶子…', clearSearch: '清除搜索',
+    found: n => `找到 ${n} 个灵感`, notFound: '没有找到，换个关键词试试',
+    back: '‹ 回到小屋', jarSettings: '瓶子设置',
+    jarStats: (c, lv, left) => `${c} 颗灵感 · Lv${lv}` + (lv < 4 ? ` · 再存 ${left} 颗升到 Lv${lv+1}` : ' · 满级发光中'),
+    lvHint: ['Lv2 会系上蝴蝶结', 'Lv3 会闪起小星星', 'Lv4 会戴上皇冠、整瓶发光', '已经是最闪亮的瓶子啦'],
+    inJar: '瓶子里的灵感', jarEmpty: '这个瓶子还是空的。点下面的“存灵感”放第一颗纸球进来。',
+    editIdea: '修改这颗灵感', newIdea: '存一颗灵感', whatLabel: '想到了什么', textPh: '写下这个灵感…（也可以直接粘贴截图）',
+    pics: '截图 / 图片', picAlt: '已添加的图片', rmPic: '移除图片', addPic: '添加截图',
+    tags: '标签', rmTag: '删除标签', tagPh: '输入后按回车或空格添加',
+    whichJar: '放进哪台扭蛋机', newJarBtn: '+ 新瓶子', cancel: '取消', saveEdit: '保存修改', dropIn: '投进扭蛋机',
+    badImg: '有一张图片读不出来', needContent: '写点什么或者放张截图吧', defaultJar: '未分类', saved: '已保存',
+    dropped: n => `咕噜～放进了「${n}」`, del: '删除', edit: '修改', ok: '好的',
+    newJarTitle: '摆一台新扭蛋机', name: '名字', namePh: '比如：产品点子、旅行计划', color: '颜色', colorN: h => `颜色 ${h}`,
+    delJar: '删除瓶子', save: '保存', place: '摆上货架', needName: '给瓶子起个名字吧',
+    jarEmptyToast: '这个瓶子还是空的', houseEmpty: '小屋里还没有灵感', cranking: '咔哒咔哒…', popped: '掉出来一颗！',
+    from: (n, d) => `来自「${n}」· ${d} 存入`, reveal: '重新遇见这颗灵感', close: '收起', detail: '详情', again: '再扭一次',
+    confirm: '再点一次确认', jarRemoved: '瓶子已经撤下货架', samplesCleared: '示例已清空', deleted: '已删除', zoomAlt: '放大的截图',
+    saveFail: '保存失败了，手机空间可能不足', noStorage: '这个浏览器不允许本地存储，刷新后内容会丢失',
+    date: t => { const d = new Date(t); return `${d.getMonth()+1}月${d.getDate()}日`; },
+    langBtn: '切换到英文', helpBtn: '使用教程',
+    tourSkip: '跳过', tourNext: '下一步', tourDone: '开始使用', tourStep: (i, n) => `${i} / ${n}`,
+    tour: [
+      ['欢迎来到灵感小屋！', '这是一间收藏灵感的小店。花 30 秒认识一下它怎么用吧。'],
+      ['每台扭蛋机是一个分类', '点开一台扭蛋机，可以看到里面所有的灵感，也能改它的名字和颜色。'],
+      ['想到什么，就点「存灵感」', '写几句话、加截图、打上标签，再选一台扭蛋机。存好后会有一颗镭射纸球掉进瓶子里。'],
+      ['没灵感时，扭一扭', '随机掉出一颗旧灵感，帮你重新遇见它。进到某台扭蛋机里扭，就只从那一台里抽。'],
+      ['搜索和标签', '在搜索框里找文字、标签或瓶子名；点下面的 # 标签可以快速筛选。'],
+      ['越存越闪亮', '扭蛋机会升级：存满 3 颗系上蝴蝶结，6 颗闪起小星星，10 颗戴上皇冠、整瓶发光。'],
+      ['需要新分类？', '点这里摆一台新扭蛋机，起个名字、选个颜色就好。'],
+      ['随时切换语言或重看教程', '右上角可以切换中文 / English，点「?」可以再看一遍教程。好啦，开始收集灵感吧！']
+    ]
+  },
+  en: {
+    appName: 'Inspiration House',
+    signSub: (n, m) => `${n} ${n === 1 ? 'idea' : 'ideas'} · ${m} ${m === 1 ? 'machine' : 'machines'}`,
+    draw: 'Spin', drawJar: 'Spin this', add: 'Save idea',
+    openJar: n => `Open ${n}`, empty: 'Empty', plateCount: c => `${c} ${c === 1 ? 'idea' : 'ideas'}`, shotAlt: 'Idea screenshot',
+    newJar: 'New machine', sampleNotice: 'Ideas tagged #sample are examples. You can clear them in one tap.', clearSample: 'Clear examples',
+    searchPh: 'Search ideas, tags, machines…', clearSearch: 'Clear search',
+    found: n => `${n} ${n === 1 ? 'idea' : 'ideas'} found`, notFound: 'Nothing found. Try another word.',
+    back: '‹ Back', jarSettings: 'Settings',
+    jarStats: (c, lv, left) => `${c} ${c === 1 ? 'idea' : 'ideas'} · Lv${lv}` + (lv < 4 ? ` · ${left} more to Lv${lv+1}` : ' · Max level'),
+    lvHint: ['At Lv2 it gets a bow', 'At Lv3 it starts to sparkle', 'At Lv4 it wears a crown and glows', 'The shiniest machine in the house'],
+    inJar: 'Ideas in this machine', jarEmpty: 'This machine is empty. Tap “Save idea” below to drop in the first paper ball.',
+    editIdea: 'Edit idea', newIdea: 'Save an idea', whatLabel: 'What’s the idea?', textPh: 'Write it down… (you can paste a screenshot too)',
+    pics: 'Screenshots / images', picAlt: 'Added image', rmPic: 'Remove image', addPic: 'Add image',
+    tags: 'Tags', rmTag: 'Remove tag', tagPh: 'Type, then press Enter or Space',
+    whichJar: 'Which machine?', newJarBtn: '+ New machine', cancel: 'Cancel', saveEdit: 'Save changes', dropIn: 'Drop it in',
+    badImg: 'One image couldn’t be read', needContent: 'Write something or add an image first', defaultJar: 'Unsorted', saved: 'Saved',
+    dropped: n => `Plop! Dropped into “${n}”`, del: 'Delete', edit: 'Edit', ok: 'Done',
+    newJarTitle: 'Set up a new machine', name: 'Name', namePh: 'e.g. Product ideas, Travel plans', color: 'Color', colorN: h => `Color ${h}`,
+    delJar: 'Delete machine', save: 'Save', place: 'Put it on the shelf', needName: 'Give the machine a name',
+    jarEmptyToast: 'This machine is empty', houseEmpty: 'No ideas in the house yet', cranking: 'Click, clack…', popped: 'Out pops one!',
+    from: (n, d) => `From “${n}” · saved ${d}`, reveal: 'Meet this idea again', close: 'Close', detail: 'Details', again: 'Spin again',
+    confirm: 'Tap again to confirm', jarRemoved: 'Machine removed from the shelf', samplesCleared: 'Examples cleared', deleted: 'Deleted', zoomAlt: 'Enlarged image',
+    saveFail: 'Couldn’t save. Your phone may be low on space.', noStorage: 'This browser blocks local storage, so ideas will be lost on refresh',
+    date: t => new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' }),
+    langBtn: 'Switch to Chinese', helpBtn: 'How to use',
+    tourSkip: 'Skip', tourNext: 'Next', tourDone: 'Let’s go', tourStep: (i, n) => `${i} / ${n}`,
+    tour: [
+      ['Welcome to Inspiration House!', 'A little shop for keeping your ideas. Take 30 seconds to see how it works.'],
+      ['Each gacha machine is a category', 'Tap a machine to see every idea inside it, and to change its name or color.'],
+      ['Had an idea? Tap “Save idea”', 'Write a few words, add screenshots and tags, then pick a machine. A shiny paper ball drops into it.'],
+      ['Stuck? Spin!', 'A random old idea pops out so you can meet it again. Spin inside a machine to draw only from that one.'],
+      ['Search and tags', 'Search text, tags or machine names. Tap a # tag below the box to filter quickly.'],
+      ['Machines level up', '3 ideas earn a bow, 6 make it sparkle, and 10 give it a crown and a golden glow.'],
+      ['Need a new category?', 'Tap here to set up a new machine. Just give it a name and a color.'],
+      ['Switch language or replay this tour', 'Use 中/EN at the top to switch language, and “?” to see this tour again. Now go collect some ideas!']
+    ]
+  }
+};
+const SAMPLE_TAGS = ['示例', 'sample'];
+const SAMPLES = {
+  jars: [{ zh: '产品点子', en: 'Product ideas', hue: 8 }, { zh: '设计参考', en: 'Design references', hue: 192 }, { zh: '生活小确幸', en: 'Little joys', hue: 42 }],
+  ideas: [
+    [0, 6, { zh: ['做一个“灵感扭蛋机”App：每存一个想法，就有一颗镭射纸球掉进瓶子里。', ['App']], en: ['Make an “idea gacha” app: every saved thought drops a shiny paper ball into a jar.', ['App']] }],
+    [0, 5, { zh: ['番茄钟 + 养植物：专注 25 分钟，小盆栽长一片叶子。', ['效率']], en: ['Pomodoro + plant care: focus for 25 minutes and the little plant grows a leaf.', ['focus']] }],
+    [0, 3, { zh: ['给常去的咖啡店做一张手绘集章地图。', ['手绘']], en: ['A hand-drawn stamp map of my favorite coffee shops.', ['drawing']] }],
+    [0, 1, { zh: ['语音备忘录自动整理成待办清单。', ['效率', 'AI']], en: ['Turn voice memos into a to-do list automatically.', ['focus', 'AI']] }],
+    [1, 4, { zh: ['便利店小票的排版：等宽数字 + 虚线分隔，很适合做账单页面。', ['排版']], en: ['Corner-shop receipt layout: monospaced numbers and dashed dividers. Great for a bill screen.', ['layout']] }],
+    [1, 2, { zh: ['雨天公交站的玻璃反光，可以做成卡片的高光质感。', ['质感']], en: ['Reflections on a bus shelter in the rain could become a glossy card highlight.', ['texture']] }],
+    [2, 2, { zh: ['楼下面包店下午四点出炉的肉桂卷。', ['美食']], en: ['The cinnamon rolls that come out of the bakery oven downstairs at 4 pm.', ['food']] }],
+    [2, 1, { zh: ['在旧书里翻到一张 2009 年的电影票根。', ['回忆']], en: ['Found a movie ticket stub from 2009 tucked inside an old book.', ['memories']] }]
+  ]
+};
+let LANG = 'zh';
+const t = (k, ...a) => { const v = T[LANG][k] ?? T.zh[k]; return typeof v === 'function' ? v(...a) : v; };
+const isSample = it => it.tags.some(x => SAMPLE_TAGS.includes(x));
+const fmtDate = d => t('date', d);
+
 /* ================= storage (IndexedDB) ================= */
 const DB = {
   db: null,
@@ -374,25 +507,22 @@ const DB = {
 };
 let S = { jars: [], ideas: [] };
 let storageOK = false;
-async function save(){ if (!storageOK) return; const ok = await DB.set('state', S); if (!ok) toast('保存失败了，手机空间可能不足'); }
+async function save(){ if (!storageOK) return; const ok = await DB.set('state', S); if (!ok) toast(t('saveFail')); }
 
 function seed(){
   const now = Date.now(), day = 864e5;
-  const j1 = { id: uid(), name: '产品点子', hue: 8, created: now - 9*day };
-  const j2 = { id: uid(), name: '设计参考', hue: 192, created: now - 8*day };
-  const j3 = { id: uid(), name: '生活小确幸', hue: 42, created: now - 7*day };
-  const mk = (jar, text, tags, ago) => ({ id: uid(), jarId: jar.id, text, images: [], tags: ['示例', ...tags], created: now - ago*day });
-  S.jars = [j1, j2, j3];
-  S.ideas = [
-    mk(j1, '做一个“灵感扭蛋机”App：每存一个想法，就有一颗镭射纸球掉进瓶子里。', ['App'], 6),
-    mk(j1, '番茄钟 + 养植物：专注 25 分钟，小盆栽长一片叶子。', ['效率'], 5),
-    mk(j1, '给常去的咖啡店做一张手绘集章地图。', ['手绘'], 3),
-    mk(j1, '语音备忘录自动整理成待办清单。', ['效率','AI'], 1),
-    mk(j2, '便利店小票的排版：等宽数字 + 虚线分隔，很适合做账单页面。', ['排版'], 4),
-    mk(j2, '雨天公交站的玻璃反光，可以做成卡片的高光质感。', ['质感'], 2),
-    mk(j3, '楼下面包店下午四点出炉的肉桂卷。', ['美食'], 2),
-    mk(j3, '在旧书里翻到一张 2009 年的电影票根。', ['回忆'], 1),
-  ];
+  S.jars = SAMPLES.jars.map((j, i) => ({ id: uid(), name: j[LANG], hue: j.hue, created: now - (9 - i) * day, sk: i }));
+  S.ideas = SAMPLES.ideas.map(([ji, ago, tx], i) => ({ id: uid(), jarId: S.jars[ji].id, text: tx[LANG][0],
+    images: [], tags: [LANG === 'zh' ? '示例' : 'sample', ...tx[LANG][1]], created: now - ago * day, sk: i }));
+}
+/* switch untouched example content to the other language */
+function relocalizeSamples(from, to){
+  S.jars.forEach(j => { const sj = SAMPLES.jars[j.sk]; if (sj && j.name === sj[from]) j.name = sj[to]; });
+  S.ideas.forEach(it => { const si = SAMPLES.ideas[it.sk]; if (!si) return;
+    const f = si[2][from], tt = si[2][to];
+    if (it.text === f[0]) it.text = tt[0];
+    it.tags = it.tags.map(x => x === (from === 'zh' ? '示例' : 'sample') ? (to === 'zh' ? '示例' : 'sample') : (f[1].indexOf(x) >= 0 ? tt[1][f[1].indexOf(x)] : x));
+  });
 }
 
 /* ================= ui state ================= */
@@ -463,15 +593,15 @@ function machineHTML(jar, { big = false, tag = 'button' } = {}){
   const balls = shown.map((it, i) => { const s = SLOTS[i];
     return `<i class="ball${it.id === UI.newId ? ' drop' : ''}" style="left:${(s.x-R).toFixed(2)}%;top:${(s.y-R).toFixed(2)}%;${ballStyle(it.id)}"></i>`; }).join('');
   const deco = (lv >= 4 ? SVG.crown : lv >= 2 ? SVG.bow : '') + (lv >= 3 ? SVG.spark('s1') + SVG.spark('s2') + SVG.spark('s3') : '');
-  const attrs = tag === 'button' ? `type="button" data-act="open" data-id="${jar.id}" aria-label="打开 ${esc(jar.name)}"` : '';
+  const attrs = tag === 'button' ? `type="button" data-act="open" data-id="${jar.id}" aria-label="${esc(t('openJar', jar.name))}"` : '';
   return `<${tag} class="machine lv${lv}${big ? ' big' : ''}" style="--h:${jar.hue}" ${attrs}>
     <span class="deco">${deco}</span>
     <span class="topknob"></span>
     <span class="cap"></span>
-    <span class="globe">${balls}${c ? '' : '<span class="empty">空瓶</span>'}${c > SLOTS.length ? `<span class="more">+${c - SLOTS.length}</span>` : ''}<span class="shine"></span></span>
+    <span class="globe">${balls}${c ? '' : `<span class="empty">${t('empty')}</span>`}${c > SLOTS.length ? `<span class="more">+${c - SLOTS.length}</span>` : ''}<span class="shine"></span></span>
     <span class="base"><span class="knob"></span><span class="chute"></span></span>
     <span class="feet"><i></i><i></i></span>
-    ${big ? '' : `<span class="plate"><b>${esc(jar.name)}</b><small>${c} 颗灵感<span class="lv">Lv${lv}</span></small></span>`}
+    ${big ? '' : `<span class="plate"><b>${esc(jar.name)}</b><small>${t('plateCount', c)}<span class="lv">Lv${lv}</span></small></span>`}
   </${tag}>`;
 }
 
@@ -481,7 +611,7 @@ function ideaCard(it, showJar){
     <span class="mini"><i class="ball" style="${ballStyle(it.id)}"></i></span>
     <span class="body">
       ${it.text ? `<p class="txt">${esc(it.text)}</p>` : ''}
-      ${it.images.length ? `<span class="thumbs">${it.images.map(src => `<img src="${src}" alt="灵感截图" loading="lazy">`).join('')}</span>` : ''}
+      ${it.images.length ? `<span class="thumbs">${it.images.map(src => `<img src="${src}" alt="${t('shotAlt')}" loading="lazy">`).join('')}</span>` : ''}
       <span class="meta">
         ${showJar ? `<span class="jarname" style="--h:${jar.hue}"><i class="dot"></i>${esc(jar.name)}</span>` : ''}
         ${it.tags.map(t => `<span class="chip">#${esc(t)}</span>`).join('')}
@@ -495,12 +625,12 @@ function cols(){ return innerWidth >= 640 ? 3 : 2; }
 
 function shopView(){
   const n = cols(), cells = S.jars.map(j => `<div class="slot">${machineHTML(j)}</div>`);
-  cells.push(`<div class="slot"><button class="new-slot" type="button" data-act="newjar"><div><span>+</span>新瓶子</div></button></div>`);
+  cells.push(`<div class="slot"><button class="new-slot" type="button" data-act="newjar"><div><span>+</span>${t('newJar')}</div></button></div>`);
   let shelves = '';
   for (let i = 0; i < cells.length; i += n) shelves += `<div class="shelf" style="--cols:${n}">${cells.slice(i, i+n).join('')}</div>`;
-  const hasSample = S.ideas.some(i => i.tags.includes('示例'));
+  const hasSample = S.ideas.some(isSample);
   return `${searchHTML()}
-    ${hasSample ? `<div class="notice"><span>带 #示例 标签的是演示用的灵感，可以一键清掉。</span><button type="button" data-act="clearsample">清空示例</button></div>` : ''}
+    ${hasSample ? `<div class="notice"><span>${t('sampleNotice')}</span><button type="button" data-act="clearsample">${t('clearSample')}</button></div>` : ''}
     <div class="hutch">${ART.topdeco}${ART.pothos}<div class="crown"></div>
       <div class="hutch-body"><div class="shelves">${shelves}</div></div>
       <div class="legs"><i></i><i></i></div></div>`;
@@ -509,8 +639,8 @@ function shopView(){
 function searchHTML(){
   const tags = allTags().slice(0, 12);
   return `<div class="search">
-    <label class="search-box">${SVG.search}<input id="q" type="search" placeholder="搜索灵感、标签、瓶子…" value="${esc(UI.q)}" autocomplete="off" enterkeyhint="search">
-    ${UI.q ? '<button class="clear-q" type="button" data-act="clearq" aria-label="清除搜索">×</button>' : ''}</label>
+    <label class="search-box">${SVG.search}<input id="q" type="search" placeholder="${t('searchPh')}" value="${esc(UI.q)}" autocomplete="off" enterkeyhint="search">
+    ${UI.q ? `<button class="clear-q" type="button" data-act="clearq" aria-label="${t('clearSearch')}">×</button>` : ''}</label>
     ${tags.length ? `<div class="tagrow">${tags.map(t => `<button type="button" class="tag${UI.q === '#'+t ? ' on' : ''}" data-act="tag" data-t="${esc(t)}">#${esc(t)}</button>`).join('')}</div>` : ''}
   </div>`;
 }
@@ -521,8 +651,8 @@ function searchResults(){
   if (q.startsWith('#')) { const t = q.slice(1); res = S.ideas.filter(i => i.tags.some(x => x.toLowerCase() === t)); }
   else res = S.ideas.filter(i => (i.text || '').toLowerCase().includes(q) || i.tags.some(t => t.toLowerCase().includes(q)) || (jarById(i.jarId)?.name || '').toLowerCase().includes(q));
   res.sort((a, b) => b.created - a.created);
-  return `${searchHTML()}<div class="list"><h3>找到 ${res.length} 个灵感</h3>
-    ${res.length ? res.map(i => ideaCard(i, true)).join('') : '<div class="empty-list">没有找到，换个关键词试试</div>'}</div>`;
+  return `${searchHTML()}<div class="list"><h3>${t('found', res.length)}</h3>
+    ${res.length ? res.map(i => ideaCard(i, true)).join('') : `<div class="empty-list">${t('notFound')}</div>`}</div>`;
 }
 
 function jarView(){
@@ -530,18 +660,18 @@ function jarView(){
   const ideas = ideasOf(jar.id), c = ideas.length, lv = level(c);
   const next = LEVELS[lv], prev = LEVELS[lv-1];
   const pct = lv >= 4 ? 100 : Math.round((c - prev) / (next - prev) * 100);
-  return `<div class="topbar"><button class="iconbtn" type="button" data-act="back">‹ 回到小屋</button>
-      <button class="iconbtn" type="button" data-act="editjar">瓶子设置</button></div>
+  return `<div class="topbar"><button class="iconbtn" type="button" data-act="back">${t('back')}</button>
+      <button class="iconbtn" type="button" data-act="editjar">${t('jarSettings')}</button></div>
     <div class="hero-jar" style="--h:${jar.hue}">
       <div class="shelf" style="--cols:1"><div class="slot">${machineHTML(jar, { big: true, tag: 'div' })}</div></div>
       <div class="jar-meta"><h2>${esc(jar.name)}</h2>
-        <p>${c} 颗灵感 · Lv${lv}${lv < 4 ? ` · 再存 ${next - c} 颗升到 Lv${lv+1}` : ' · 满级发光中'}</p>
+        <p>${t('jarStats', c, lv, next - c)}</p>
         <div class="progress"><i style="width:${pct}%"></i></div>
-        <p>${lv < 2 ? 'Lv2 会系上蝴蝶结' : lv < 3 ? 'Lv3 会闪起小星星' : lv < 4 ? 'Lv4 会戴上皇冠、整瓶发光' : '已经是最闪亮的瓶子啦'}</p>
+        <p>${t('lvHint')[lv - 1]}</p>
       </div>
     </div>
-    <div class="list"><h3>瓶子里的灵感</h3>
-      ${c ? ideas.slice().reverse().map(i => ideaCard(i, false)).join('') : '<div class="empty-list">这个瓶子还是空的。点下面的“存灵感”放第一颗纸球进来。</div>'}
+    <div class="list"><h3>${t('inJar')}</h3>
+      ${c ? ideas.slice().reverse().map(i => ideaCard(i, false)).join('') : `<div class="empty-list">${t('jarEmpty')}</div>`}
     </div>`;
 }
 
@@ -550,10 +680,12 @@ function render(){
   const focused = document.activeElement?.id === 'q', caret = focused ? document.activeElement.selectionStart : 0;
   let html;
   if (UI.view === 'jar') html = jarView();
-  else html = `<section class="scene"><div class="sign-hang">${ART.string}<div class="sign"><h1>灵感小屋</h1><p>${S.ideas.length} 颗灵感 · ${S.jars.length} 台扭蛋机</p></div></div>${ART.window}</section>` + (UI.q.trim() ? searchResults() : shopView());
+  else html = toolbarHTML() + `<section class="scene"><div class="sign-hang">${ART.string}<div class="sign"><h1 class="${LANG}">${t('appName')}</h1><p>${t('signSub', S.ideas.length, S.jars.length)}</p></div></div>${ART.window}</section>` + (UI.q.trim() ? searchResults() : shopView());
   app.innerHTML = `<main class="wrap">${html}</main>`;
   if (focused) { const q = $('#q'); if (q) { q.focus(); q.setSelectionRange(caret, caret); } }
-  $('#drawBtn').lastChild.textContent = UI.view === 'jar' ? '扭这瓶' : '扭一扭';
+  $('#drawBtn').lastChild.textContent = t(UI.view === 'jar' ? 'drawJar' : 'draw');
+  $('#addBtn').lastChild.textContent = t('add');
+  document.title = t('appName'); document.documentElement.lang = LANG === 'zh' ? 'zh-CN' : 'en';
 }
 
 /* ================= sheets ================= */
@@ -571,28 +703,28 @@ function openAdd(existing){
 }
 function renderAdd(){
   const sugg = allTags().filter(t => !draft.tags.includes(t)).slice(0, 10);
-  sheet(`<h2>${draft.id ? '修改这颗灵感' : '存一颗灵感'}</h2>
-    <div class="field"><label for="dText">想到了什么</label>
-      <textarea id="dText" placeholder="写下这个灵感…（也可以直接粘贴截图）">${esc(draft.text)}</textarea></div>
-    <div class="field"><span class="lab">截图 / 图片</span>
-      <div class="pics">${draft.images.map((src, i) => `<div class="pic"><img src="${src}" alt="已添加的图片"><button type="button" data-act="rmpic" data-i="${i}" aria-label="移除图片">×</button></div>`).join('')}
-        <label class="addpic"><input id="dFile" type="file" accept="image/*" multiple hidden><span><b>+</b>添加截图</span></label></div></div>
-    <div class="field"><label for="dTag">标签</label>
-      ${draft.tags.length ? `<div class="chips">${draft.tags.map((t, i) => `<span class="chip-x">#${esc(t)}<button type="button" data-act="rmtag" data-i="${i}" aria-label="删除标签">×</button></span>`).join('')}</div>` : ''}
-      <input id="dTag" type="text" placeholder="输入后按回车或空格添加" autocomplete="off" enterkeyhint="done">
+  sheet(`<h2>${t(draft.id ? 'editIdea' : 'newIdea')}</h2>
+    <div class="field"><label for="dText">${t('whatLabel')}</label>
+      <textarea id="dText" placeholder="${t('textPh')}">${esc(draft.text)}</textarea></div>
+    <div class="field"><span class="lab">${t('pics')}</span>
+      <div class="pics">${draft.images.map((src, i) => `<div class="pic"><img src="${src}" alt="${t('picAlt')}"><button type="button" data-act="rmpic" data-i="${i}" aria-label="${t('rmPic')}">×</button></div>`).join('')}
+        <label class="addpic"><input id="dFile" type="file" accept="image/*" multiple hidden><span><b>+</b>${t('addPic')}</span></label></div></div>
+    <div class="field"><label for="dTag">${t('tags')}</label>
+      ${draft.tags.length ? `<div class="chips">${draft.tags.map((t, i) => `<span class="chip-x">#${esc(t)}<button type="button" data-act="rmtag" data-i="${i}" aria-label="${t('rmTag')}">×</button></span>`).join('')}</div>` : ''}
+      <input id="dTag" type="text" placeholder="${t('tagPh')}" autocomplete="off" enterkeyhint="done">
       ${sugg.length ? `<div class="tagrow">${sugg.map(t => `<button type="button" class="tag" data-act="addtag" data-t="${esc(t)}">#${esc(t)}</button>`).join('')}</div>` : ''}</div>
-    <div class="field"><span class="lab">放进哪台扭蛋机</span>
+    <div class="field"><span class="lab">${t('whichJar')}</span>
       <div class="jarpick">${S.jars.map(j => `<button type="button" style="--h:${j.hue}" class="${j.id === draft.jarId ? 'on' : ''}" data-act="pickjar" data-id="${j.id}"><i class="dot"></i>${esc(j.name)}</button>`).join('')}
-      <button type="button" data-act="newjar-inline">+ 新瓶子</button></div></div>
-    <div class="row"><button class="btn ghost" type="button" data-act="close">取消</button>
-      <button class="btn primary" type="button" data-act="savedraft">${draft.id ? '保存修改' : '投进扭蛋机'}</button></div>`);
+      <button type="button" data-act="newjar-inline">${t('newJarBtn')}</button></div></div>
+    <div class="row"><button class="btn ghost" type="button" data-act="close">${t('cancel')}</button>
+      <button class="btn primary" type="button" data-act="savedraft">${t(draft.id ? 'saveEdit' : 'dropIn')}</button></div>`);
 }
 function syncDraft(){ const t = $('#dText'); if (t) draft.text = t.value; const g = $('#dTag'); if (g && g.value.trim()) commitTag(g.value); }
 function commitTag(v){ v.split(/[\s,，#]+/).map(s => s.trim()).filter(Boolean).forEach(t => { if (!draft.tags.includes(t)) draft.tags.push(t.slice(0, 16)); }); }
 
 async function addFiles(files){
   syncDraft();
-  for (const f of files) { if (!f.type.startsWith('image/')) continue; try { draft.images.push(await compress(f)); } catch(e){ toast('有一张图片读不出来'); } }
+  for (const f of files) { if (!f.type.startsWith('image/')) continue; try { draft.images.push(await compress(f)); } catch(e){ toast(t('badImg')); } }
   renderAdd();
 }
 function compress(file){
@@ -606,12 +738,12 @@ function compress(file){
 
 function saveDraft(){
   syncDraft();
-  if (!draft.text.trim() && !draft.images.length) { toast('写点什么或者放张截图吧'); return; }
-  if (!S.jars.length) S.jars.push({ id: uid(), name: '未分类', hue: 42, created: Date.now() });
+  if (!draft.text.trim() && !draft.images.length) { toast(t('needContent')); return; }
+  if (!S.jars.length) S.jars.push({ id: uid(), name: t('defaultJar'), hue: 42, created: Date.now() });
   if (!jarById(draft.jarId)) draft.jarId = S.jars[0].id;
   if (draft.id) {
     const it = S.ideas.find(i => i.id === draft.id); Object.assign(it, { text: draft.text.trim(), images: draft.images, tags: draft.tags, jarId: draft.jarId });
-    closeLayer(); save(); render(); toast('已保存');
+    closeLayer(); save(); render(); toast(t('saved'));
     return;
   }
   const it = { id: uid(), jarId: draft.jarId, text: draft.text.trim(), images: draft.images, tags: draft.tags, created: Date.now() };
@@ -620,7 +752,7 @@ function saveDraft(){
   closeLayer(); save(); render();
   const m = document.querySelector(`.machine[data-id="${it.jarId}"]`) || document.querySelector('.machine.big');
   m?.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth', block: 'center' });
-  toast(`咕噜～放进了「${jarById(it.jarId).name}」`);
+  toast(t('dropped', jarById(it.jarId).name));
   setTimeout(() => { UI.newId = null; }, 1200);
 }
 
@@ -629,11 +761,11 @@ function openIdea(id){
   const jar = jarById(it.jarId);
   sheet(`<div class="meta" style="margin-bottom:10px"><span class="jarname" style="--h:${jar.hue}"><i class="dot"></i>${esc(jar.name)}</span><span>${fmtDate(it.created)}</span></div>
     ${it.text ? `<p class="full-txt">${esc(it.text)}</p>` : ''}
-    ${it.images.length ? `<div class="gallery">${it.images.map(src => `<img src="${src}" alt="灵感截图" data-act="zoom">`).join('')}</div>` : ''}
+    ${it.images.length ? `<div class="gallery">${it.images.map(src => `<img src="${src}" alt="${t('shotAlt')}" data-act="zoom">`).join('')}</div>` : ''}
     ${it.tags.length ? `<div class="chips" style="margin-bottom:16px">${it.tags.map(t => `<button type="button" class="tag on" data-act="tag" data-t="${esc(t)}">#${esc(t)}</button>`).join('')}</div>` : ''}
-    <div class="row"><button class="btn danger" type="button" data-act="delidea" data-id="${it.id}">删除</button>
-      <button class="btn ghost" type="button" data-act="editidea" data-id="${it.id}">修改</button>
-      <button class="btn primary" type="button" data-act="close">好的</button></div>`);
+    <div class="row"><button class="btn danger" type="button" data-act="delidea" data-id="${it.id}">${t('del')}</button>
+      <button class="btn ghost" type="button" data-act="editidea" data-id="${it.id}">${t('edit')}</button>
+      <button class="btn primary" type="button" data-act="close">${t('ok')}</button></div>`);
 }
 
 let jarDraft = null;
@@ -642,15 +774,15 @@ function openJarSheet(existing, fromAdd){
   renderJarSheet(); setTimeout(() => $('#jName')?.focus(), 250);
 }
 function renderJarSheet(){
-  sheet(`<h2>${jarDraft.id ? '瓶子设置' : '摆一台新扭蛋机'}</h2>
-    <div class="field"><label for="jName">名字</label><input id="jName" type="text" maxlength="12" placeholder="比如：产品点子、旅行计划" value="${esc(jarDraft.name)}"></div>
-    <div class="field"><span class="lab">颜色</span><div class="hues">${HUES.map(h => `<button type="button" aria-label="颜色 ${h}" style="--h:${h}" class="${h === jarDraft.hue ? 'on' : ''}" data-act="hue" data-h="${h}"></button>`).join('')}</div></div>
-    <div class="row">${jarDraft.id ? `<button class="btn danger" type="button" data-act="deljar">删除瓶子</button>` : `<button class="btn ghost" type="button" data-act="${jarDraft.fromAdd ? 'backtoadd' : 'close'}">取消</button>`}
-      <button class="btn primary" type="button" data-act="savejar">${jarDraft.id ? '保存' : '摆上货架'}</button></div>`);
+  sheet(`<h2>${t(jarDraft.id ? 'jarSettings' : 'newJarTitle')}</h2>
+    <div class="field"><label for="jName">${t('name')}</label><input id="jName" type="text" maxlength="24" placeholder="${t('namePh')}" value="${esc(jarDraft.name)}"></div>
+    <div class="field"><span class="lab">${t('color')}</span><div class="hues">${HUES.map(h => `<button type="button" aria-label="${t('colorN', h)}" style="--h:${h}" class="${h === jarDraft.hue ? 'on' : ''}" data-act="hue" data-h="${h}"></button>`).join('')}</div></div>
+    <div class="row">${jarDraft.id ? `<button class="btn danger" type="button" data-act="deljar">${t('delJar')}</button>` : `<button class="btn ghost" type="button" data-act="${jarDraft.fromAdd ? 'backtoadd' : 'close'}">${t('cancel')}</button>`}
+      <button class="btn primary" type="button" data-act="savejar">${t(jarDraft.id ? 'save' : 'place')}</button></div>`);
 }
 function saveJar(){
   jarDraft.name = ($('#jName')?.value || '').trim();
-  if (!jarDraft.name) { toast('给瓶子起个名字吧'); return; }
+  if (!jarDraft.name) { toast(t('needName')); return; }
   if (jarDraft.id) { Object.assign(jarById(jarDraft.id), { name: jarDraft.name, hue: jarDraft.hue }); closeLayer(); }
   else {
     const j = { id: uid(), name: jarDraft.name, hue: jarDraft.hue, created: Date.now() }; S.jars.push(j);
@@ -663,27 +795,27 @@ function saveJar(){
 let drawTimers = [];
 function draw(){
   const pool = UI.view === 'jar' ? ideasOf(UI.jarId) : S.ideas;
-  if (!pool.length) { toast(UI.view === 'jar' ? '这个瓶子还是空的' : '小屋里还没有灵感'); return; }
+  if (!pool.length) { toast(t(UI.view === 'jar' ? 'jarEmptyToast' : 'houseEmpty')); return; }
   const it = pool[Math.floor(Math.random() * pool.length)], jar = jarById(it.jarId);
   drawTimers.forEach(clearTimeout); drawTimers = [];
   openLayer(`<div class="draw" data-act="close"><div class="stage" id="stage">${machineHTML(jar, { big: true, tag: 'div' })}
-    <i class="ball out" id="outBall" style="${ballStyle(it.id)}"></i><div class="stage-hint">咔哒咔哒…</div></div></div>`);
+    <i class="ball out" id="outBall" style="${ballStyle(it.id)}"></i><div class="stage-hint">${t('cranking')}</div></div></div>`);
   const T = reduced ? [0, 50, 100] : [60, 1150, 2200];
   drawTimers.push(setTimeout(() => { $('#stage')?.classList.add('shake'); $('#stage .knob')?.classList.add('turn'); }, T[0]));
-  drawTimers.push(setTimeout(() => { $('#outBall')?.classList.add('go'); const h = $('.stage-hint'); if (h) h.textContent = '掉出来一颗！'; }, T[1]));
+  drawTimers.push(setTimeout(() => { $('#outBall')?.classList.add('go'); const h = $('.stage-hint'); if (h) h.textContent = t('popped'); }, T[1]));
   drawTimers.push(setTimeout(() => { const b = $('#outBall'); if (b) { b.classList.remove('go'); b.classList.add('pop'); } }, T[2]));
   drawTimers.push(setTimeout(() => showReveal(it, jar), T[2] + (reduced ? 50 : 380)));
 }
 function showReveal(it, jar){
   openLayer(`<div class="draw" data-act="close"><div class="reveal" role="dialog" aria-modal="true">
-    <div class="from" style="--h:${jar.hue}"><i class="dot"></i>来自「${esc(jar.name)}」· ${fmtDate(it.created)} 存入</div>
-    <h2>重新遇见这颗灵感</h2>
+    <div class="from" style="--h:${jar.hue}"><i class="dot"></i>${esc(t('from', jar.name, fmtDate(it.created)))}</div>
+    <h2>${t('reveal')}</h2>
     ${it.text ? `<p class="full-txt">${esc(it.text)}</p>` : ''}
-    ${it.images.length ? `<div class="gallery">${it.images.map(src => `<img src="${src}" alt="灵感截图" data-act="zoom">`).join('')}</div>` : ''}
+    ${it.images.length ? `<div class="gallery">${it.images.map(src => `<img src="${src}" alt="${t('shotAlt')}" data-act="zoom">`).join('')}</div>` : ''}
     ${it.tags.length ? `<div class="meta">${it.tags.map(t => `<span class="chip">#${esc(t)}</span>`).join('')}</div>` : ''}
-    <div class="row"><button class="btn ghost" type="button" data-act="close">收起</button>
-      <button class="btn ghost" type="button" data-act="idea" data-id="${it.id}">详情</button>
-      <button class="btn second" type="button" data-act="again">再扭一次</button></div></div></div>`);
+    <div class="row"><button class="btn ghost" type="button" data-act="close">${t('close')}</button>
+      <button class="btn ghost" type="button" data-act="idea" data-id="${it.id}">${t('detail')}</button>
+      <button class="btn second" type="button" data-act="again">${t('again')}</button></div></div></div>`);
 }
 
 /* ================= misc ================= */
@@ -691,13 +823,88 @@ function toast(msg){ const t = document.createElement('div'); t.className = 'toa
 function localGet(k){ try { return localStorage.getItem('inspo.' + k); } catch(e){ return null; } }
 function localSet(k, v){ try { localStorage.setItem('inspo.' + k, v); } catch(e){} }
 
+/* ================= language picker, toggle & tour ================= */
+function toolbarHTML(){
+  return `<div class="toolbar">
+    <button class="pillbtn lang" id="langBtn" type="button" data-act="lang" aria-label="${t('langBtn')}"><span class="${LANG === 'zh' ? 'on' : ''}">中</span><span class="${LANG === 'en' ? 'on' : ''}">EN</span></button>
+    <button class="pillbtn help" id="helpBtn" type="button" data-act="help" aria-label="${t('helpBtn')}">?</button></div>`;
+}
+function setLang(l){
+  if (l === LANG) return;
+  relocalizeSamples(LANG, l); LANG = l; S.lang = l; localSet('lang', l); save(); render();
+}
+let pendingSeed = false;
+function showWelcome(){
+  document.getElementById('welcome')?.remove();
+  const w = document.createElement('div'); w.id = 'welcome'; w.className = 'welcome';
+  const balls = ['a1', 'a2', 'a3'].map(id => `<i class="ball" style="${ballStyle(id)}"></i>`).join('');
+  w.innerHTML = `<div class="welcome-card" role="dialog" aria-modal="true" aria-labelledby="wTitle">
+    <div class="welcome-balls">${balls}</div>
+    <h1 id="wTitle">灵感小屋<small>Inspiration House</small></h1>
+    <p>选择语言<br>Choose your language</p>
+    <div class="welcome-langs">
+      <button class="btn primary" type="button" data-act="pick" data-l="zh">中文</button>
+      <button class="btn second" type="button" data-act="pick" data-l="en">English</button></div>
+    <p class="welcome-note">之后可以随时在右上角切换 · You can switch any time</p></div>`;
+  document.body.appendChild(w);
+}
+function chooseLang(l){
+  LANG = l; S.lang = l; localSet('lang', l);
+  if (pendingSeed) { seed(); pendingSeed = false; }
+  save(); document.getElementById('welcome')?.remove(); render();
+  if (!localGet('tourDone')) setTimeout(startTour, 350);
+}
+
+const TOUR_TARGETS = [null, '.hutch .machine', '#addBtn', '#drawBtn', '.search', '.hutch .plate', '.new-slot', '.toolbar'];
+let tourI = 0;
+function startTour(){
+  closeLayer(); UI.view = 'shop'; UI.q = ''; render();
+  let el = document.getElementById('tour');
+  if (!el) { el = document.createElement('div'); el.id = 'tour'; el.className = 'tour'; document.body.appendChild(el); }
+  el.innerHTML = '<div class="tour-hole" hidden></div><div class="tour-card" role="dialog" aria-modal="true" aria-live="polite"></div>';
+  tourGo(0);
+}
+function tourGo(i){
+  const steps = t('tour'), el = document.getElementById('tour'); if (!el) return;
+  if (i >= steps.length) { endTour(); return; }
+  tourI = i;
+  const sel = TOUR_TARGETS[i], target = sel && document.querySelector(sel);
+  const card = el.querySelector('.tour-card'), last = i === steps.length - 1;
+  card.innerHTML = `<div class="tour-dots">${steps.map((_, k) => `<i class="${k === i ? 'on' : ''}"></i>`).join('')}<span>${t('tourStep', i + 1, steps.length)}</span></div>
+    <h2>${esc(steps[i][0])}</h2><p>${esc(steps[i][1])}</p>
+    <div class="row">${last ? '' : `<button class="btn ghost" type="button" data-act="tour-skip">${t('tourSkip')}</button>`}
+      <button class="btn primary" type="button" data-act="tour-next">${t(last ? 'tourDone' : 'tourNext')}</button></div>`;
+  if (target && !target.closest('.counter')) target.scrollIntoView({ block: 'center', behavior: 'instant' });
+  requestAnimationFrame(placeTour);
+  card.querySelector('[data-act="tour-next"]').focus({ preventScroll: true });
+}
+function placeTour(){
+  const el = document.getElementById('tour'); if (!el) return;
+  const sel = TOUR_TARGETS[tourI], target = sel && document.querySelector(sel);
+  const hole = el.querySelector('.tour-hole'), card = el.querySelector('.tour-card');
+  const vw = innerWidth, vh = innerHeight, gap = 14;
+  el.classList.toggle('dim', !target);
+  if (!target) { hole.hidden = true; card.style.left = ''; card.style.top = ''; card.classList.add('center'); return; }
+  card.classList.remove('center');
+  const r = target.getBoundingClientRect(), pad = 8;
+  hole.hidden = false;
+  Object.assign(hole.style, { left: r.left - pad + 'px', top: r.top - pad + 'px', width: r.width + pad * 2 + 'px', height: r.height + pad * 2 + 'px' });
+  const cw = Math.min(360, vw - 32), ch = card.offsetHeight;
+  const left = Math.max(16, Math.min(vw - cw - 16, r.left + r.width / 2 - cw / 2));
+  const below = r.bottom + pad + gap, above = r.top - pad - gap - ch;
+  const top = below + ch < vh - 12 ? below : above > 12 ? above : Math.max(12, (vh - ch) / 2);
+  Object.assign(card.style, { left: left + 'px', top: top + 'px', width: cw + 'px' });
+}
+function endTour(){ document.getElementById('tour')?.remove(); localSet('tourDone', '1'); scrollTo(0, 0); }
+addEventListener('resize', () => requestAnimationFrame(placeTour));
+
 /* ================= events ================= */
 let armed = null;
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-act]'); if (!el) return;
   const act = el.dataset.act;
   if (act === 'close' && el !== e.target && !e.target.closest('button[data-act="close"]')) return;  // clicks inside sheet don't close it
-  const arm = (key, fn) => { if (armed === key) { armed = null; fn(); } else { armed = key; el.classList.add('armed'); el.textContent = '再点一次确认'; } };
+  const arm = (key, fn) => { if (armed === key) { armed = null; fn(); } else { armed = key; el.classList.add('armed'); el.textContent = t('confirm'); } };
   switch (act) {
     case 'close': drawTimers.forEach(clearTimeout); closeLayer(); break;
     case 'open': UI.view = 'jar'; UI.jarId = el.dataset.id; render(); scrollTo(0, 0); break;
@@ -709,20 +916,25 @@ document.addEventListener('click', e => {
     case 'hue': jarDraft.name = $('#jName').value; jarDraft.hue = +el.dataset.h; renderJarSheet(); break;
     case 'savejar': saveJar(); break;
     case 'deljar': arm('jar' + jarDraft.id, () => { S.ideas = S.ideas.filter(i => i.jarId !== jarDraft.id); S.jars = S.jars.filter(j => j.id !== jarDraft.id);
-      UI.view = 'shop'; closeLayer(); save(); render(); toast('瓶子已经撤下货架'); }); break;
+      UI.view = 'shop'; closeLayer(); save(); render(); toast(t('jarRemoved')); }); break;
     case 'tag': { const t = '#' + el.dataset.t; UI.q = UI.q === t ? '' : t; UI.view = 'shop'; closeLayer(); render(); break; }
     case 'clearq': UI.q = ''; render(); break;
-    case 'clearsample': arm('sample', () => { S.ideas = S.ideas.filter(i => !i.tags.includes('示例')); save(); render(); toast('示例已清空'); }); break;
+    case 'clearsample': arm('sample', () => { S.ideas = S.ideas.filter(i => !isSample(i)); save(); render(); toast(t('samplesCleared')); }); break;
     case 'idea': openIdea(el.dataset.id); break;
     case 'editidea': openAdd(S.ideas.find(i => i.id === el.dataset.id)); break;
-    case 'delidea': arm('idea' + el.dataset.id, () => { S.ideas = S.ideas.filter(i => i.id !== el.dataset.id); closeLayer(); save(); render(); toast('已删除'); }); break;
-    case 'zoom': e.stopPropagation(); { const z = document.createElement('div'); z.className = 'zoom'; z.innerHTML = `<img src="${el.src}" alt="放大的截图">`; z.onclick = () => z.remove(); document.body.appendChild(z); } break;
+    case 'delidea': arm('idea' + el.dataset.id, () => { S.ideas = S.ideas.filter(i => i.id !== el.dataset.id); closeLayer(); save(); render(); toast(t('deleted')); }); break;
+    case 'zoom': e.stopPropagation(); { const z = document.createElement('div'); z.className = 'zoom'; z.innerHTML = `<img src="${el.src}" alt="${t('zoomAlt')}">`; z.onclick = () => z.remove(); document.body.appendChild(z); } break;
     case 'rmpic': syncDraft(); draft.images.splice(+el.dataset.i, 1); renderAdd(); break;
     case 'rmtag': syncDraft(); draft.tags.splice(+el.dataset.i, 1); renderAdd(); break;
     case 'addtag': syncDraft(); if (!draft.tags.includes(el.dataset.t)) draft.tags.push(el.dataset.t); renderAdd(); break;
     case 'pickjar': syncDraft(); draft.jarId = el.dataset.id; renderAdd(); break;
     case 'savedraft': saveDraft(); break;
     case 'again': draw(); break;
+    case 'lang': setLang(LANG === 'zh' ? 'en' : 'zh'); break;
+    case 'help': startTour(); break;
+    case 'pick': chooseLang(el.dataset.l); break;
+    case 'tour-next': tourGo(tourI + 1); break;
+    case 'tour-skip': endTour(); break;
   }
   if (!act.startsWith('del') && act !== 'clearsample' && act !== 'deljar') armed = null;
 });
@@ -732,6 +944,7 @@ document.addEventListener('keydown', e => {
   if (e.target.id === 'dTag' && (e.key === 'Enter' || e.key === ' ' || e.key === ',')) {
     if (e.isComposing) return; e.preventDefault(); syncDraft(); commitTag(e.target.value); e.target.value = ''; renderAdd(); setTimeout(() => $('#dTag')?.focus(), 0);
   }
+  if (e.key === 'Escape' && document.getElementById('tour')) { endTour(); return; }
   if (e.key === 'Escape' && $('#layer').innerHTML) { drawTimers.forEach(clearTimeout); closeLayer(); }
 });
 document.addEventListener('paste', e => {
@@ -750,10 +963,15 @@ addEventListener('resize', () => { if (cols() !== lastCols) { lastCols = cols();
 (async () => {
   storageOK = await DB.open();
   const saved = storageOK ? await DB.get('state') : null;
-  if (saved && Array.isArray(saved.jars)) S = saved; else { seed(); save(); }
+  if (saved && Array.isArray(saved.jars)) S = saved; else pendingSeed = true;
+  const chosen = localGet('lang') || S.lang;
+  LANG = chosen === 'en' ? 'en' : (chosen === 'zh' ? 'zh' : (navigator.language || '').toLowerCase().startsWith('zh') ? 'zh' : 'en');
   try { navigator.storage?.persist?.(); } catch(e){}
+  if (pendingSeed) seed();            // something to show behind the welcome card
   render();
-  if (!storageOK) toast('这个浏览器不允许本地存储，刷新后内容会丢失');
+  if (!chosen) showWelcome();
+  else { if (pendingSeed) { pendingSeed = false; save(); } if (!localGet('tourDone')) setTimeout(startTour, 350); }
+  if (!storageOK) toast(t('noStorage'));
 })();
 </script>
 <script>
